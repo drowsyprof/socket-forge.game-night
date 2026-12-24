@@ -1,0 +1,16 @@
+Name:Horde Falls: Library and Creatures
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Vengeful Dead|SCG
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# Classic Horde and Open Source. A spell on the stack keeps the survivors from winning, so the last wave resolves first.
+
+T:Mode$ Always | TriggerZones$ Command | CheckSVar$ HordeLeft | SVarCompare$ EQ0 | Execute$ TrigLose | TriggerDescription$ When the Horde's library is empty and it controls no creatures and no spells, the survivors win.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+SVar:HordeLeft:Count$ValidLibrary Card.YouOwn/Plus.HordeBoard
+SVar:HordeBoard:Count$Valid Creature.YouCtrl/Plus.HordeSpells
+SVar:HordeSpells:Count$ValidStack Card.YouCtrl
+
+AI:RemoveDeck:All
+Oracle:When the Horde's library is empty and it controls no creatures and no spells, the survivors win.

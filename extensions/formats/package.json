@@ -1,0 +1,14 @@
+{
+  "name": "@game-night/formats",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./rules": "./src/rules.mjs",
+    "./cardFacts": "./src/cardFacts.mjs",
+    "./judge": "./src/judge.mjs",
+    "./tags": "./src/tags.mjs"
+  },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" },
+  "dependencies": { "socket-forge.js": "*" }
+}

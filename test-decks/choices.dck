@@ -1,0 +1,15 @@
+[metadata]
+Name=Test: Choice Dialogs
+Comment=Exercises choosing from a revealed hand, surveil, scry and yes-or-no questions.
+[Main]
+4 Thoughtseize
+4 Duress
+4 Thought Erasure
+4 Consider
+4 Dimir Informant
+4 Preordain
+4 Opt
+4 Sinister Sabotage
+4 Watery Grave
+12 Island
+12 Swamp

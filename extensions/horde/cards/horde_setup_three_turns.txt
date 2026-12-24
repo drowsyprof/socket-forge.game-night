@@ -1,0 +1,16 @@
+Name:Horde Setup: Three Turns
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Zombie Apocalypse|DKA
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# Setup turns: 3. Classic Horde, MTG Wiki and HordeMagic.com use three; Open Source two for three or four survivors.
+
+# The Horde skips each turn that would begin before the survivors have had 3. The first
+# survivor's Power Play makes the survivors start; a Horde that started anyway would skip its first turns.
+R:Event$ BeginTurn | ActiveZones$ Command | ValidPlayer$ You | CheckSVar$ SurvivorTurns | SVarCompare$ LT3 | Skip$ True | Description$ The survivors take three turns before the Horde's first turn.
+SVar:SurvivorTurns:Count$TotalTurns/Minus.HordeTurns
+SVar:HordeTurns:Count$YourTurns
+
+AI:RemoveDeck:All
+Oracle:The survivors take three turns before the Horde's first turn.

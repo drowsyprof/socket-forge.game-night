@@ -1,0 +1,11 @@
+[metadata]
+Name=Test: Infect
+Comment=Exercises poison counters on players (Glistener Elf, Blight Mamba) and infect damage as -1/-1 counters on blockers.
+[Main]
+4 Glistener Elf
+4 Blight Mamba
+4 Ichorclaw Myr
+4 Rot Wolf
+4 Cystbearer
+4 Giant Growth
+36 Forest

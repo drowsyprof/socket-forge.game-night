@@ -1,0 +1,22 @@
+[metadata]
+Code=SFHO
+Date=2026-12-24
+Name=Horde Rules
+Type=Other
+
+[cards]
+1 S Horde Rules
+2 S Horde Setup: One Turn
+3 S Horde Setup: Two Turns
+4 S Horde Setup: Three Turns
+5 S Horde Setup: Four Turns
+6 S Horde Wave: Tokens and a Card
+7 S Horde Wave: Until Uncommon
+8 S Horde Can't Block
+9 S Horde Blocks with Defenders
+10 S Horde Falls: Library and Creatures
+11 S Horde Falls: Library, Hand and Creatures
+12 S Horde Falls: Library and Battlefield
+13 S Horde Life Loss Mills
+14 S Horde Has No Hand
+15 S Horde Attacks Planeswalkers

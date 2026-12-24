@@ -1,0 +1,35 @@
+{
+  "id": "formats",
+  "name": "Game Night formats",
+  "version": "1.0.0",
+  "protocol": 1,
+  "content": { "decks": "decks" },
+  "run": ["node", "main.mjs"],
+  "uses": ["checkDeck", "prepareGame"],
+  "modes": [
+    {
+      "id": "creaturefeature",
+      "name": "Creature Feature",
+      "description": "Constructed, with decks full of one creature type: half of the deck is creatures, and two thirds of those share a type.",
+      "base": "constructed",
+      "ownDeckRules": true,
+      "tournaments": true
+    },
+    {
+      "id": "paupercommander",
+      "name": "Pauper Commander",
+      "description": "Commander with an uncommon creature leading a deck of commons, and 30 life.",
+      "base": "commander",
+      "ownDeckRules": true,
+      "tournaments": true
+    },
+    {
+      "id": "pendragon",
+      "name": "Pendragon",
+      "description": "Commander with a common creature and its legendary Equipment leading a deck of commons, and 30 life.",
+      "base": "commander",
+      "ownDeckRules": true,
+      "tournaments": true
+    }
+  ]
+}

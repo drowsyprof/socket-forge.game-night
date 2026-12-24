@@ -1,0 +1,37 @@
+{
+  "id": "bang",
+  "name": "BANG! Magic",
+  "version": "1.0.0",
+  "protocol": 1,
+  "run": ["node", "main.mjs"],
+  "uses": ["checkDeck", "checkLobby", "prepareGame", "watchGame", "endGame", "notes", "status", "keepData"],
+  "modes": [
+    {
+      "id": "bang",
+      "name": "BANG! Magic",
+      "description": "Commander with secret roles for five or six players: a Sheriff everyone knows, hidden Deputies and Outlaws, and a Renegade who wants to be the last one alive.",
+      "base": "commander",
+      "players": { "min": 5, "max": 6 },
+      "forgeAi": false,
+      "oneGame": true,
+      "ownDeckRules": true,
+      "playersNeed": ["notes"],
+      "options": [
+        {
+          "id": "format",
+          "label": "Decks",
+          "kind": "choice",
+          "choices": [
+            { "id": "commander", "label": "Commander" },
+            { "id": "predh", "label": "PreDH" },
+            { "id": "paupercommander", "label": "Pauper Commander" },
+            { "id": "pendragon", "label": "Pendragon" }
+          ],
+          "default": "commander"
+        },
+        { "id": "deputies", "label": "Deputies with six players", "kind": "number", "min": 1, "max": 2, "default": 1 },
+        { "id": "sheriff-bonus", "label": "The Sheriff starts with 20 more life", "kind": "yesNo", "default": true }
+      ]
+    }
+  ]
+}

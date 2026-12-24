@@ -1,0 +1,12 @@
+Name:Horde Blocks with Defenders
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Wall of Bone|4ED
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# HordeMagic.com.
+
+S:Mode$ CantBlock | EffectZone$ Command | ValidCard$ Creature.YouCtrl+withoutDefender | Description$ Creatures the Horde controls can't block unless they have defender.
+
+AI:RemoveDeck:All
+Oracle:Creatures the Horde controls can't block unless they have defender.

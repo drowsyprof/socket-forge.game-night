@@ -1,0 +1,17 @@
+Name:Horde Has No Hand
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Undead Augur|MH1
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# HordeMagic.com: the Horde keeps no hand.
+
+R:Event$ Draw | ActiveZones$ Command | ValidPlayer$ You | ReplaceWith$ DBCastTop | Description$ If the Horde would draw a card, it casts the top card of its library instead.
+SVar:DBCastTop:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBCastIt
+SVar:DBCastIt:DB$ Play | Defined$ Remembered | ValidZone$ Exile | ValidSA$ Spell | WithoutManaCost$ True | Controller$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+R:Event$ Moved | ActiveZones$ Command | Origin$ Battlefield | Destination$ Hand | ValidCard$ Card.YouOwn | ReplaceWith$ DBTop | Description$ If a permanent the Horde owns would return to its hand, put it on top of its library instead.
+SVar:DBTop:DB$ ChangeZone | Hidden$ True | Origin$ All | Destination$ Library | LibraryPosition$ 0 | Defined$ ReplacedCard
+
+AI:RemoveDeck:All
+Oracle:If the Horde would draw a card, it casts the top card of its library instead. It pays no mana for that spell.\nIf a permanent the Horde owns would return to its hand, put it on top of its library instead.

@@ -1,0 +1,20 @@
+{
+  "name": "@game-night/ui-shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "What Game Night's UIs share: the state, the connection, every menu, and the parts of the match screen.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test --test-force-exit \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@game-night/formats": "1.0.0",
+    "@game-night/horde": "1.0.0",
+    "@game-night/shared": "0.0.0",
+    "socket-forge.js": "0.1.0",
+    "peerjs": "^1.5.5",
+    "vue": "^3.5.44"
+  }
+}

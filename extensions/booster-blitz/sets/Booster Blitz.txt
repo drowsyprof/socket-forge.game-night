@@ -1,0 +1,8 @@
+[metadata]
+Code=SFBB
+Date=2026-12-24
+Name=Booster Blitz
+Type=Other
+
+[cards]
+1 S Booster Blitz

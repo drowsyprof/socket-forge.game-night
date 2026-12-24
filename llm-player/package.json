@@ -1,0 +1,19 @@
+{
+  "name": "@game-night/llm-player",
+  "private": true,
+  "type": "module",
+  "description": "LLM players for a lobby, an MCP server for agents that play by themselves, and AI advice.",
+  "scripts": {
+    "play": "node src/play.mjs",
+    "mcp": "node src/mcp.mjs",
+    "test": "node --test --test-force-exit \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.0.1",
+    "@openai/codex": "0.163.0",
+    "socket-forge.js": "0.1.0",
+    "ws": "8.23.2",
+    "@game-night/shared": "0.0.0"
+  },
+  "license": "GPL-3.0-or-later"
+}

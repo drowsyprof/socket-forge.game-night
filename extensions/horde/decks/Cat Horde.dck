@@ -1,0 +1,40 @@
+[metadata]
+Name=Cat Horde
+Comment=The Cat Horde by d0su of MTG Salvation in Peter Knudson's Horde Magic: An Open Source Project, October 2011 (https://www.quietspeculation.com/2011/10/horde-magic-an-open-source-project/), as printed: 101 cards, its Cat tokens as 2/2 white Cats, with Sabertooth Nishoba for its Sabretooth Nishoba. Uses 45, 60, 75 or 100 cards by survivors.
+Tags=format:hordedeck,horde:library=45/60/75/100,horde:wave=tokens,horde:block=none,horde:hand=yes,horde:tokens=Creature,author:1:d0su (MTG Salvation),source:1:Horde Magic: An Open Source Project (Quiet Speculation 2011),horde:token:w_2_2_cat=60
+[Main]
+1 Blade of the Sixth Pride|FUT
+1 Glittering Lion|PCY
+1 Glittering Lynx|PCY
+1 Grizzled Leotau|ARB
+1 Leonin Arbiter|SOM
+1 Leonin Skyhunter|MRD
+1 Mirri, Cat Warrior|EXO
+2 Mist Leopard|M10
+1 Penumbra Bobcat|APC
+1 Phantom Tiger|JUD
+1 Skyhunter Skirmisher|5DN
+1 Springing Tiger|ODY
+2 Stalking Tiger|MIR
+1 Blistering Firecat|ONS
+1 Crazed Firecat|TOR
+3 Leonin Armorguard|ARB
+1 Jedit Ojanen of Efrava|PLC
+1 Jhovall Queen|MMQ
+1 Marisi's Twinclaws|DDH
+2 Nacatl War-Pride|FUT
+1 Panther Warriors|VIS
+1 Phantom Nishoba|JUD
+1 Pride of Lions|S99
+1 Sabertooth Nishoba|INV
+1 Savage Firecat|ODY
+1 Spirit of the Hearth|EVE
+1 Intangible Virtue|ISD
+1 Purify|ULG
+1 Sulfuric Vortex|SCG
+1 Volcanic Awakening|TSP
+1 Yawning Fissure|M10
+2 Collective Unconscious|MMQ
+1 Beastmaster Ascension|ZEN
+1 Warp World|RAV
+1 Titanic Ultimatum|ALA

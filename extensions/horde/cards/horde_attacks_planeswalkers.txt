@@ -1,0 +1,14 @@
+Name:Horde Attacks Planeswalkers
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Oath of Liliana|EMN
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# Open Source: the follow-up article's procedure for attacking planeswalkers.
+
+# The Horde's player does this as it declares attackers (src/player.mjs), not the card:
+# a card can't declare attacks with a chosen number of creatures. The card states the rule.
+Text:At the beginning of combat on the Horde's turn, if the survivors control planeswalkers, flip a coin. If it comes up heads, choose an order for those planeswalkers at random. For each in that order, Horde creatures chosen at random, one for each loyalty counter on it, attack it. The other Horde creatures attack the survivors.
+
+AI:RemoveDeck:All
+Oracle:At the beginning of combat on the Horde's turn, if the survivors control planeswalkers, flip a coin. If it comes up heads, choose an order for those planeswalkers at random. For each in that order, Horde creatures chosen at random, one for each loyalty counter on it, attack it. The other Horde creatures attack the survivors.

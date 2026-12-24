@@ -1,0 +1,32 @@
+Name:Hunted by Garruk
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Garruk the Slayer|PPC1
+# The Garruk challenge's rules (README.md):
+# the host puts this card in Garruk's player's command zone, and Garruk the Slayer on that player's
+# battlefield with his 20 loyalty. Garruk's player has no library and no hand: Garruk is the side.
+
+# No library, so no draw.
+R:Event$ BeginPhase | ActiveZones$ Command | ValidPlayer$ You | Phase$ Draw | Skip$ True | Description$ Garruk's player skips their draw step.
+
+# The challenger fights Garruk, not the player at the table for him: creatures attack Garruk, and the
+# player can't be targeted or lose any other way.
+S:Mode$ CantAttack | EffectZone$ Command | ValidCard$ Creature | Target$ You | Description$ Creatures can't attack Garruk's player. Attack Garruk.
+S:Mode$ Continuous | EffectZone$ Command | Affected$ You | AddKeyword$ Hexproof | Description$ Garruk's player has hexproof.
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ValidLoseReason$ LifeReachedZero | Layer$ CantHappen | Description$ Garruk's player doesn't lose the game for having no life, poison or no library.
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ValidLoseReason$ Poisoned | Layer$ CantHappen | Secondary$ True | Description$ Garruk's player doesn't lose the game for poison.
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ValidLoseReason$ Milled | Layer$ CantHappen | Secondary$ True | Description$ Garruk's player doesn't lose the game for drawing from an empty library.
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ValidLoseReason$ CommanderDamage | Layer$ CantHappen | Secondary$ True | Description$ Garruk's player doesn't lose the game for commander damage.
+
+# Garruk can't be returned to hand or otherwise removed: he leaves the battlefield only when his
+# loyalty reaches 0 (the state-based action, once he has no loyalty counters). The loyalty is
+# checked on the card as it last was on the battlefield (ValidLKI): Forge checks ValidCard against
+# its copy for the new zone, which has no counters.
+R:Event$ Moved | ActiveZones$ Command | Origin$ Battlefield | ValidCard$ Card.namedGarruk the Slayer+YouOwn | ValidLKI$ Card.counters_GE1_LOYALTY | Prevent$ True | Layer$ CantHappen | Description$ Garruk the Slayer can't leave the battlefield while he has loyalty.
+
+# Garruk loses when he leaves the battlefield.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.namedGarruk the Slayer+YouOwn | TriggerZones$ Command | Static$ True | Execute$ DBLose | TriggerDescription$ When Garruk the Slayer leaves the battlefield, Garruk's player loses the game.
+SVar:DBLose:DB$ LosesGame | Defined$ You
+
+AI:RemoveDeck:All
+Oracle:Garruk's player skips their draw step and can't lose the game except as below.\nCreatures can't attack Garruk's player. Garruk's player has hexproof.\nGarruk the Slayer can't leave the battlefield while he has loyalty. When he leaves the battlefield, Garruk's player loses the game.

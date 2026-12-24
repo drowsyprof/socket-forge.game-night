@@ -1,0 +1,16 @@
+Name:Horde Falls: Library and Battlefield
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Crumbling Necropolis|ALA
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# HordeMagic.com.
+
+T:Mode$ Always | TriggerZones$ Command | CheckSVar$ HordeLeft | SVarCompare$ EQ0 | Execute$ TrigLose | TriggerDescription$ When the Horde's library is empty and it controls no permanents and no spells, the survivors win.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+SVar:HordeLeft:Count$ValidLibrary Card.YouOwn/Plus.HordeBoard
+SVar:HordeBoard:Count$Valid Permanent.YouCtrl/Plus.HordeSpells
+SVar:HordeSpells:Count$ValidStack Card.YouCtrl
+
+AI:RemoveDeck:All
+Oracle:When the Horde's library is empty and it controls no permanents and no spells, the survivors win.

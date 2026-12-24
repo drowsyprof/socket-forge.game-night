@@ -1,0 +1,97 @@
+/* The controller UI. Loaded after style.css and menus.css, whose cards, buttons and dialogs it shares. Its
+   own class names start cm- (the match) or pad- (the bar and the ring), so they never meet the shared ones.
+   Everything is larger than in the main UI, because the screen is across the room. */
+
+html.ui-controller { --bar: 52px; font-size: 18px; }
+html.ui-controller, html.ui-controller body { height: 100%; overflow: hidden; }
+html.ui-controller #app { height: 100%; }
+/* The transform makes this what the shared dialogs' `position: fixed` fills, so none of them covers the bar. */
+.pad-screen { position: relative; height: calc(100% - var(--bar)); overflow: hidden; transform: translate(0); }
+.pad-screen > .mui { height: 100%; zoom: 1.15; }
+
+.pad-bar { height: var(--bar); box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 20px; overflow: hidden; white-space: nowrap;
+  background: #05070c; border-top: 1px solid var(--line); color: var(--text); font-size: 17px; }
+.pad-hint { display: flex; align-items: center; gap: 8px; }
+.pad-hint b { min-width: 28px; height: 28px; padding: 0 6px; box-sizing: border-box; border-radius: 14px; display: grid; place-items: center; font-size: 14px; color: #fff; background: #3b4458; }
+.pad-hint b.g-a { background: #107c10; }
+.pad-hint b.g-b { background: #c0272c; }
+.pad-hint b.g-x { background: #0068bd; }
+.pad-hint b.g-y { background: #936f00; }
+.pad-hint b.g-lb, .pad-hint b.g-rb, .pad-hint b.g-lt, .pad-hint b.g-rt { border-radius: 6px; }
+.pad-note { margin-left: auto; color: var(--dim); }
+.pad-ring { position: fixed; z-index: 10000; pointer-events: none; box-sizing: border-box; border-radius: 9px; outline: 4px solid #7fd0ff; outline-offset: 2px;
+  box-shadow: 0 0 22px 6px rgba(127, 208, 255, .55); transition: all .08s ease-out; }
+
+/* ---------- The match ---------- */
+.cm { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 23vw, 460px); }
+.cm .bg { z-index: -1; }
+.cm-table { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+.cm-players { display: flex; gap: 10px; padding: 8px 12px; background: rgba(6, 9, 14, .6); }
+.cm-chip { display: flex; align-items: center; gap: 12px; padding: 6px 16px; border-radius: 24px; font-size: 18px; background: var(--panel2); }
+.cm-chip .who { display: grid; text-align: left; }
+.cm-chip small { font-size: 13px; color: var(--dim); }
+.cm-chip .life { font-size: 22px; font-weight: 700; color: #f0b2b4; }
+.cm-chip .poison { color: #9be06a; }
+.cm-chip .cmd.high { color: #ff8a8a; }
+.cm-chip.shown { background: var(--accent2); }
+.cm-chip.shown small { color: #dce6f7; }
+.cm-chip.turn { box-shadow: inset 0 -4px 0 var(--warn); }
+.cm-chip.deciding .who b::after { content: ' ⏳'; }
+.cm-chip.lost { opacity: .45; text-decoration: line-through; }
+.cm-chip.valid { box-shadow: 0 0 0 3px var(--warn), 0 0 16px rgba(224, 168, 58, .7); }
+.cm-turnboard { width: 42px; border-radius: 21px; font-size: 20px; padding: 0; }
+.cm-turnboard[data-pad="lt"] { margin-left: auto; }
+.cm-board { position: relative; min-height: 0; display: grid; padding: 6px 12px; }
+.cm-board.mine { border-top: 1px solid rgba(255, 255, 255, .07); }
+.cm-lane { display: flex; justify-content: center; gap: 18px; min-height: 8px; }
+.cm-pair { display: grid; justify-items: center; gap: 4px; padding: 8px 14px; border-radius: 10px; background: rgba(224, 86, 91, .16); border: 1px solid rgba(224, 86, 91, .5); }
+.cm-pair.ours { background: rgba(77, 143, 240, .16); border-color: rgba(77, 143, 240, .5); }
+.cm-pair .blocker { margin-top: calc(var(--ch) * -.12); }
+.cm-bottom { display: flex; align-items: flex-end; gap: 16px; padding: 0 12px 8px; height: calc(var(--ch) * 1.12); }
+.cm-chip.me { flex: none; }
+/* The cards overlap just enough to fit. The one in focus comes up whole. */
+.cm-hand { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.cm-hand .card { flex: 0 1 auto; min-width: 0; margin-right: max(-30px, calc((100% - var(--cards) * var(--ch) * .72) / var(--cards))); transition: transform .12s ease; }
+.cm-hand .card.up { transform: translateY(-14%); z-index: 5; }
+
+.cm-panel { min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px; background: rgba(8, 12, 20, .9); border-left: 1px solid var(--line); overflow: hidden; }
+.cm-corner { display: flex; gap: 8px; }
+.cm-corner button { flex: 1; padding: 8px; font-size: 16px; }
+.cm-note, .cm-notes { font-size: 16px; color: var(--dim); }
+.cm-asked { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--warn); border-radius: 8px; background: rgba(10, 14, 22, .9); font-size: 19px; }
+.cm-asked small { font-size: 15px; color: var(--dim); white-space: pre-line; max-height: 6em; overflow: hidden; }
+.cm-askedcards { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-stack { display: grid; gap: 6px; max-height: 34%; overflow: auto; flex: none; padding: 4px; margin: -4px; }
+.cm-item { display: grid; gap: 1px; text-align: left; padding: 8px 12px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); font-size: 17px; }
+.cm-item small { font-size: 13px; color: var(--dim); }
+.cm-item.casting { border-color: var(--accent); }
+.cm-item.valid { box-shadow: 0 0 0 3px var(--warn); }
+.cm-always { font-size: 15px; }
+.cm-reading { flex: 1; min-height: 0; display: grid; align-content: start; justify-items: center; gap: 6px; overflow: hidden; --ch: 300px; }
+.cm-reading img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 4.5% / 3.3%; }
+.cm-reading .drawn { width: min(100%, 300px); }
+.cm-reading p { margin: 0; font-size: 15px; color: var(--dim); }
+.cm-panel .passbox { position: static; flex: none; align-items: stretch; }
+.cm-panel .passbox .passbtn { flex: 1; min-width: 0; font-size: 21px; padding: 14px; }
+.cm-panel .passbox .passrow { flex-wrap: wrap; }
+.cm-panel .passbox .ctxbtn { font-size: 16px; padding: 9px; }
+.cm-panel .passinfo, .cm-panel .discardnote, .cm-panel .turnstep { font-size: 15px; }
+
+.cm .modal { font-size: 18px; }
+.cm .modal h2 { font-size: 22px; }
+.cm .modal .foot button { font-size: 18px; padding: 10px 18px; }
+.cm-menu { display: grid; gap: 8px; min-width: 420px; }
+.cm-menu button { padding: 12px 18px; font-size: 19px; text-align: left; }
+.cm-pile { --ch: 240px; width: 88vw; }
+.cm-log { max-height: 60vh; overflow: auto; display: grid; gap: 4px; }
+.cm-chat { width: min(700px, 80vw); height: 70vh; }
+.cm-result { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 41; font-size: 18px; padding: 10px 20px; }
+.pad-screen .backtoask, .pad-screen .viewbf { font-size: 18px; padding: 10px 20px; }
+.pad-screen .toasts { bottom: 80px; font-size: 18px; }
+
+/* A television: everything but the table's cards, which already grow with the screen. */
+@media (min-height: 1000px) {
+  html.ui-controller { --bar: 68px; }
+  .pad-screen .askfoot, .pad-screen .backtoask, .pad-screen .viewbf, .pad-hint, .pad-note, .cm-chip, .cm-turnboard, .cm-panel, .cm .modal { zoom: 1.3; }
+  .pad-screen > .mui { zoom: 1.4; }
+}

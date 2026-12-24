@@ -1,0 +1,79 @@
+{
+  "campaign/adventure": {
+    "art": "Adventurers' Guildhouse|LEG",
+    "at": "0% 84%"
+  },
+  "campaign/gauntlet": {
+    "art": "Gauntlet of Power|MPS",
+    "at": "50% 40%"
+  },
+  "main/campaign": {
+    "art": "Birds of Paradise|LEA"
+  },
+  "main/decks": {
+    "art": "Aesthetic Consultation|UNH",
+    "at": "36% 15%"
+  },
+  "main/join": {
+    "art": "Fabled Passage|SLD",
+    "at": "55% 79%"
+  },
+  "main/options": {
+    "art": "Arcane Signet|DRC"
+  },
+  "main/play": {
+    "art": "Mage Duel|STX",
+    "at": "70% 100%"
+  },
+  "main/puzzles": {
+    "art": "Teferi's Puzzle Box|VIS",
+    "at": "50% 100%"
+  },
+  "main/records": {
+    "art": "Found Footage|DSK",
+    "at": "41% 0%"
+  },
+  "main/tournament": {
+    "art": "Arena of Glory|MH3",
+    "at": "35% 50%"
+  },
+  "options/engine": {
+    "art": "Mystic Forge|M20",
+    "at": "64% 100%"
+  },
+  "options/images": {
+    "art": "Archaeomancer|SPG",
+    "at": "0% 100%"
+  },
+  "options/motion": {
+    "art": "Deluxe Dragster|MOC",
+    "at": "100% 50%"
+  },
+  "options/profile": {
+    "art": "Mirage Mirror|HOU",
+    "at": "58% 0%"
+  },
+  "options/sound": {
+    "art": "Talisman of Impulse|WHO"
+  },
+  "options/updates": {
+    "art": "Command Tower|SLD",
+    "at": "50% 73%"
+  },
+  "play/challenges": {
+    "at": "0% 0%"
+  },
+  "play/constructed": {
+    "art": "The Deck of Many Things|AFR"
+  },
+  "play/constructed/creaturefeature": {
+    "at": "49% 20%"
+  },
+  "play/kitchentable": {
+    "at": "43% 0%"
+  },
+  "play/limited": {
+    "art": "Booster Tutor|UND",
+    "at": "40% 0%"
+  }
+}

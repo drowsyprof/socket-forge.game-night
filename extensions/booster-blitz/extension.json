@@ -1,0 +1,87 @@
+{
+  "id": "booster-blitz",
+  "name": "Minigames",
+  "version": "1.0.0",
+  "protocol": 1,
+  "content": {
+    "cards": "cards",
+    "editions": "sets",
+    "rulesSets": [
+      "SFBB"
+    ]
+  },
+  "run": [
+    "node",
+    "main.mjs"
+  ],
+  "uses": [
+    "prepareGame",
+    "beforeFirstTurn",
+    "changeGame",
+    "series",
+    "questions",
+    "status",
+    "keepData"
+  ],
+  "modes": [
+    {
+      "id": "booster-blitz",
+      "name": "Booster Blitz",
+      "description": "Open a pack, split it into piles of three, and play each game with one pile, 5 life and unlimited mana. Best of three.",
+      "base": "constructed",
+      "players": {
+        "min": 2,
+        "max": 2
+      },
+      "oneGame": true,
+      "dealsDecks": true,
+      "playersNeed": [
+        "questions"
+      ],
+      "options": [
+        {
+          "id": "set",
+          "label": "Set",
+          "kind": "set",
+          "default": "M20"
+        },
+        {
+          "id": "packs",
+          "label": "Packs each",
+          "kind": "choice",
+          "choices": [
+            {
+              "id": "1",
+              "label": "One: four piles"
+            },
+            {
+              "id": "2",
+              "label": "Two: three piles (Beyond Booster Blitz)"
+            }
+          ],
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "pack-wars",
+      "name": "Pack Wars",
+      "description": "Each player opens a pack, adds three of every basic land, and plays that. Best of three. Also called Mini-Master.",
+      "base": "constructed",
+      "players": {
+        "min": 2,
+        "max": 2
+      },
+      "oneGame": true,
+      "dealsDecks": true,
+      "options": [
+        {
+          "id": "set",
+          "label": "Set",
+          "kind": "set",
+          "default": "M20"
+        }
+      ]
+    }
+  ]
+}

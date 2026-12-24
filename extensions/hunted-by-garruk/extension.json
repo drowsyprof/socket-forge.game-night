@@ -1,0 +1,27 @@
+{
+  "id": "hunted-by-garruk",
+  "name": "Hunted by Garruk",
+  "version": "1.0.0",
+  "protocol": 1,
+  "content": { "cards": "cards", "editions": "sets", "rulesSets": ["SFHG"] },
+  "modes": [
+    {
+      "id": "garruk",
+      "name": "Hunted by Garruk",
+      "description": "The Magic 2015 prerelease challenge: one challenger against Garruk the Slayer, a planeswalker with 20 loyalty and no deck.",
+      "base": "constructed",
+      "oneGame": true,
+      "seats": [
+        { "for": "player", "commandCards": ["Power Play"] },
+        {
+          "for": "any",
+          "name": "Garruk the Slayer",
+          "deck": "none",
+          "startingHand": 0,
+          "battlefieldCards": ["Garruk the Slayer|PPC1"],
+          "commandCards": ["Hunted by Garruk"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      description: The format, the cards involved and what you clicked. A screenshot helps.
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: 0.11.0, Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: forge
+    attributes:
+      label: Does it also happen in Forge's own app?
+      description: If it does, it is best reported to Forge.
+      options: ["I haven't checked", "No", "Yes"]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Help → Show Logs in the desktop app. Remove anything private first.

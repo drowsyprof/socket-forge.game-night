@@ -1,0 +1,7 @@
+[metadata]
+Name=Test: Horde Oath
+Comment=For a survivor in Classic Horde: Oath of Druids with Llanowar Elves. In the Horde's upkeep, while the survivors control more creatures, the Horde reveals until a creature card: a Horde Zombie card stops it and enters as a token, and the cards revealed before it go to the graveyard.
+[Main]
+20 Oath of Druids
+20 Llanowar Elves
+20 Forest

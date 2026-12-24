@@ -1,0 +1,16 @@
+Name:Horde Life Loss Mills
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Mind Rot|KLD
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# MTG Wiki: life loss mills the Horde as damage does.
+
+# Horde Rules lets the Horde's life change for no reason while this card is in the command zone;
+# this card turns that life loss into milling instead.
+R:Event$ LifeReduced | ActiveZones$ Command | ValidPlayer$ You | IsDamage$ False | ReplaceWith$ DBMillLoss | Description$ Life loss mills the Horde that many cards.
+SVar:DBMillLoss:DB$ Mill | Defined$ You | NumCards$ X
+SVar:X:ReplaceCount$Amount
+
+AI:RemoveDeck:All
+Oracle:If the Horde would lose life, it mills that many cards instead.

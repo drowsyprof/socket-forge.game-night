@@ -1,0 +1,10 @@
+[metadata]
+Name=Test: Garruk Hunters
+Comment=For Hunted by Garruk: burn and hasty creatures that can only be aimed at Garruk, and bounce that tries to remove him.
+[Main]
+12 Mountain
+12 Island
+12 Lightning Bolt
+8 Goblin Guide
+8 Boomerang
+8 Into the Roil

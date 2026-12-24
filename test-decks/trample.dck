@@ -1,0 +1,10 @@
+[metadata]
+Name=Test: Cheap Tramplers
+Comment=Exercises trample damage assignment from turn two (Charging Badger, Garruk's Companion), so a blocked attacker asks how to split its damage early in the game.
+[Main]
+4 Charging Badger
+4 Garruk's Companion
+4 Gnarlback Rhino
+4 Stampeding Rhino
+4 Llanowar Elves
+40 Forest

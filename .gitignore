@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# The built UIs, which Socket Forge serves
+/dist/

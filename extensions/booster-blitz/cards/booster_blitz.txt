@@ -1,0 +1,32 @@
+Name:Booster Blitz
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Mana Geyser|5DN
+# Booster Blitz's rules (https://magic.wizards.com/en/news/feature/magic-minigames-2020-09-14): main.mjs
+# puts this card in each player's command zone, starts them at 5 life and deals each their three-card
+# pile as their hand. "Unlimited mana" is 100 of each colour and colorless, topped up at the start of
+# every step and main phase.
+
+# Mana stays in the pool, so Forge doesn't warn about mana lost on each pass (ManaPool.willManaBeLostAtEndOfPhase).
+S:Mode$ UnspentMana | EffectZone$ Command | ValidPlayer$ You | Description$ You don't lose unspent mana as steps and phases end.
+
+# Each step tops the pool up to 100 of each (Count$ManaPool: the controller's pool).
+T:Mode$ Phase | Phase$ Upkeep->End of Turn | TriggerZones$ Command | Static$ True | Execute$ TrigW | TriggerDescription$ At the beginning of each step and main phase, add mana until you have 100 of each color and 100 colorless in your mana pool.
+SVar:TrigW:DB$ Mana | Produced$ W | Amount$ XW | Defined$ You | SubAbility$ TrigU
+SVar:TrigU:DB$ Mana | Produced$ U | Amount$ XU | Defined$ You | SubAbility$ TrigB
+SVar:TrigB:DB$ Mana | Produced$ B | Amount$ XB | Defined$ You | SubAbility$ TrigR
+SVar:TrigR:DB$ Mana | Produced$ R | Amount$ XR | Defined$ You | SubAbility$ TrigG
+SVar:TrigG:DB$ Mana | Produced$ G | Amount$ XG | Defined$ You | SubAbility$ TrigC
+SVar:TrigC:DB$ Mana | Produced$ C | Amount$ XC | Defined$ You
+SVar:XW:Count$ManaPool:white/NMinus.100
+SVar:XU:Count$ManaPool:blue/NMinus.100
+SVar:XB:Count$ManaPool:black/NMinus.100
+SVar:XR:Count$ManaPool:red/NMinus.100
+SVar:XG:Count$ManaPool:green/NMinus.100
+SVar:XC:Count$ManaPool:colorless/NMinus.100
+
+# The piles are the libraries' only cards: drawing from an empty library loses nothing.
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ValidLoseReason$ Milled | Layer$ CantHappen | Description$ You don't lose the game for drawing from an empty library.
+
+AI:RemoveDeck:All
+Oracle:You don't lose unspent mana as steps and phases end.\nAt the beginning of each step and main phase, add mana until you have 100 of each color and 100 colorless in your mana pool.\nYou don't lose the game for drawing from an empty library.

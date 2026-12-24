@@ -1,0 +1,14 @@
+{
+  "name": "@game-night/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "What more than one part of Game Night needs: plain modules with no dependencies, for Node and the browser.",
+  "license": "GPL-3.0-or-later",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

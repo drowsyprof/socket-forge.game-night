@@ -1,0 +1,12 @@
+Name:Horde Can't Block
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Gravecrawler|DKA
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# Classic Horde and Open Source.
+
+S:Mode$ CantBlock | EffectZone$ Command | ValidCard$ Creature.YouCtrl | Description$ Creatures the Horde controls can't block.
+
+AI:RemoveDeck:All
+Oracle:Creatures the Horde controls can't block.

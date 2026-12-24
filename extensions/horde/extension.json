@@ -1,0 +1,163 @@
+{
+  "id": "horde",
+  "name": "Horde",
+  "version": "1.0.0",
+  "protocol": 1,
+  "content": {
+    "cards": "cards",
+    "editions": "sets",
+    "decks": "decks",
+    "rulesSets": [
+      "SFHO"
+    ],
+    "banLists": "ban-lists"
+  },
+  "run": [
+    "node",
+    "main.mjs"
+  ],
+  "uses": [
+    "setOptions",
+    "checkLobby",
+    "prepareGame",
+    "beforeFirstTurn",
+    "changeGame",
+    "playSeat",
+    "chat"
+  ],
+  "modes": [
+    {
+      "id": "horde",
+      "name": "Horde",
+      "description": "One to four survivors with shared life and turns against a Horde deck that plays itself.",
+      "base": "constructed",
+      "players": {
+        "min": 1,
+        "max": 4
+      },
+      "oneGame": true,
+      "options": [
+        {
+          "id": "ruleset",
+          "label": "Rules",
+          "kind": "choice",
+          "choices": [
+            {
+              "id": "classic",
+              "label": "Classic Horde (Peter Knudson, 2011)"
+            },
+            {
+              "id": "opensource",
+              "label": "Open Source (Peter Knudson, 2011)"
+            },
+            {
+              "id": "wiki",
+              "label": "MTG Wiki"
+            },
+            {
+              "id": "hordemagic",
+              "label": "HordeMagic.com"
+            },
+            {
+              "id": "custom",
+              "label": "Your own"
+            }
+          ],
+          "default": "classic"
+        },
+        {
+          "id": "deck",
+          "label": "The Horde's deck",
+          "kind": "deck",
+          "default": "extension-horde:Classic Zombie Horde"
+        },
+        {
+          "id": "bans",
+          "label": "Banned cards",
+          "kind": "banList",
+          "default": ""
+        },
+        {
+          "id": "more-bans",
+          "label": "More banned cards, one on each line",
+          "kind": "text",
+          "default": ""
+        },
+        {
+          "id": "life",
+          "label": "The survivors' shared life",
+          "kind": "number",
+          "min": 1,
+          "max": 9999,
+          "default": 40,
+          "group": "Your own rules",
+          "when": {
+            "ruleset": "custom"
+          }
+        },
+        {
+          "id": "setup-turns",
+          "label": "Survivors' turns before the Horde's first",
+          "kind": "number",
+          "min": 0,
+          "max": 4,
+          "default": 3,
+          "group": "Your own rules",
+          "when": {
+            "ruleset": "custom"
+          }
+        },
+        {
+          "id": "falls",
+          "label": "The survivors win once the Horde has",
+          "kind": "choice",
+          "choices": [
+            {
+              "id": "creatures",
+              "label": "No library and no creatures"
+            },
+            {
+              "id": "hand",
+              "label": "No library, no hand and no creatures"
+            },
+            {
+              "id": "battlefield",
+              "label": "No library and no permanents"
+            }
+          ],
+          "default": "creatures",
+          "group": "Your own rules",
+          "when": {
+            "ruleset": "custom"
+          }
+        },
+        {
+          "id": "life-loss-mills",
+          "label": "Life loss mills the Horde, as damage does",
+          "kind": "yesNo",
+          "default": false,
+          "group": "Your own rules",
+          "when": {
+            "ruleset": "custom"
+          }
+        },
+        {
+          "id": "planeswalkers",
+          "label": "The Horde attacks planeswalkers on a coin flip",
+          "kind": "yesNo",
+          "default": false,
+          "group": "Your own rules",
+          "when": {
+            "ruleset": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "horde-commander",
+      "name": "Horde with Commander decks",
+      "like": "horde",
+      "base": "commander"
+    }
+  ]
+}

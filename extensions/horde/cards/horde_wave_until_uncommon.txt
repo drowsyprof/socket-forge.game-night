@@ -1,0 +1,18 @@
+Name:Horde Wave: Until Uncommon
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Endless Ranks of the Dead|ISD
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# The wave of HordeMagic.com.
+
+# Card scripts can't test rarity, so main.mjs marks each card of the Horde's library
+# that is uncommon or better with the SVar HordeWaveEnd as the first turn starts (gameTools.mjs).
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigReveal | TriggerDescription$ At the beginning of the Horde's precombat main phase, it reveals cards from the top of its library until it reveals an uncommon, rare or mythic rare card, and casts the revealed cards, that card last. It pays no mana for these spells.
+SVar:TrigReveal:DB$ DigUntil | Defined$ You | Valid$ Card.HasSVar HordeWaveEnd | ValidDescription$ uncommon, rare or mythic rare | FoundDestination$ Exile | RevealedDestination$ Exile | ImprintFound$ True | RememberRevealed$ True | SubAbility$ DBCastRevealed
+SVar:DBCastRevealed:DB$ Play | Defined$ Remembered | ValidZone$ Exile | ValidSA$ Spell | Amount$ All | WithoutManaCost$ True | Controller$ You | SubAbility$ DBCastFound
+SVar:DBCastFound:DB$ Play | Defined$ Imprinted | ValidZone$ Exile | ValidSA$ Spell | WithoutManaCost$ True | Controller$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+
+AI:RemoveDeck:All
+Oracle:At the beginning of the Horde's precombat main phase, it reveals cards from the top of its library until it reveals an uncommon, rare or mythic rare card, and casts the revealed cards, that card last. It pays no mana for these spells.

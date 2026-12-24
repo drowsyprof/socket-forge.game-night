@@ -1,0 +1,20 @@
+Name:Horde Wave: Tokens and a Card
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Army of the Damned|ISD
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# The wave of Classic Horde, Open Source and MTG Wiki.
+
+# In its main phase the Horde casts what is in its hand (a permanent returned there), then reveals
+# until a card that isn't a token card (HasSVar HordeToken, which every token card has), casts the
+# tokens, and casts that card last.
+T:Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigCastHand | TriggerDescription$ At the beginning of the Horde's precombat main phase, it casts the cards in its hand. Then it reveals cards from the top of its library until it reveals a card that isn't a token card, casts the revealed token cards, and casts that card last. It pays no mana for these spells.
+SVar:TrigCastHand:DB$ Play | Valid$ Card.nonLand+YouOwn | ValidZone$ Hand | ValidSA$ Spell | Amount$ All | WithoutManaCost$ True | Controller$ You | SubAbility$ DBReveal
+SVar:DBReveal:DB$ DigUntil | Defined$ You | Valid$ Card.!HasSVar HordeToken | ValidDescription$ non-token | FoundDestination$ Exile | RevealedDestination$ Exile | ImprintFound$ True | RememberRevealed$ True | SubAbility$ DBCastTokens
+SVar:DBCastTokens:DB$ Play | Defined$ Remembered | ValidZone$ Exile | ValidSA$ Spell | Amount$ All | WithoutManaCost$ True | Controller$ You | SubAbility$ DBCastFound
+SVar:DBCastFound:DB$ Play | Defined$ Imprinted | ValidZone$ Exile | ValidSA$ Spell | WithoutManaCost$ True | Controller$ You | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+
+AI:RemoveDeck:All
+Oracle:At the beginning of the Horde's precombat main phase, it casts the cards in its hand. Then it reveals cards from the top of its library until it reveals a card that isn't a token card, casts the revealed token cards, and casts that card last. It pays no mana for these spells.

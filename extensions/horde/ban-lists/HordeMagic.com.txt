@@ -1,0 +1,39 @@
+# https://hordemagic.com/basic-horde-rules/ (checked November 23, 2026)
+# Its two banned combinations (Midnight Guard with Elemental Mastery, Exquisite Blood with Sanguine Bond)
+# aren't checked: each card alone is allowed.
+Elesh Norn, Grand Cenobite
+Magus of the Moat
+Massacre Wurm
+Plague Engineer
+Platinum Angel
+Platinum Emperion
+Rampaging Ferocidon
+Silent Arbiter
+Stormtide Leviathan
+Urabrask the Hidden
+Aether Flash
+Aurification
+Authority of the Consuls
+Barbed Foliage
+Blind Obedience
+Dueling Grounds
+Island Sanctuary
+Lethal Vapors
+Leyline of Singularity
+No Mercy
+Pyrohemia
+Rest in Peace
+Solitary Confinement
+Tainted Aether
+Teferi's Moat
+Surgical Extraction
+Eradicate
+Haunting Echoes
+Mind Funeral
+Time Stretch
+Caltrops
+Crawlspace
+Ensnaring Bridge
+Grindstone
+Quietus Spike
+Trepanation Blade

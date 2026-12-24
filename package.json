@@ -1,0 +1,27 @@
+{
+  "name": "socket-forge.game-night",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/start.mjs --dev",
+    "build": "npm run build --workspace socket-forge.js && npm run build --workspace @game-night/main && npm run build --workspace @game-night/mobile && npm run build --workspace @game-night/controller",
+    "test": "npm run build --workspace socket-forge.js && npm test --workspace @game-night/shared --workspace @game-night/ui-shared --workspace @game-night/mobile --workspace @game-night/controller --workspace @game-night/llm-player --workspace @game-night/formats --workspace @game-night/horde --workspace @game-night/bang --workspace @game-night/booster-blitz",
+    "precons:check": "node extensions/formats/scripts/check-precons.mjs"
+  },
+  "workspaces": [
+    "ui/*",
+    "shared",
+    "llm-player",
+    "extensions/*",
+    "socket-forge.js"
+  ],
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drowsyprof/socket-forge.game-night.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

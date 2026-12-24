@@ -1,0 +1,20 @@
+{
+  "name": "@game-night/mobile",
+  "private": true,
+  "type": "module",
+  "description": "Game Night on a phone held upright.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "vite": "^8.3.4"
+  },
+  "dependencies": {
+    "@game-night/ui-shared": "0.0.0",
+    "vue": "^3.5.44"
+  }
+}

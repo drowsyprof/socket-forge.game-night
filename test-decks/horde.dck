@@ -1,0 +1,12 @@
+[metadata]
+Name=Test: Horde Breaker
+Comment=For a survivor in Classic Horde: burn aimed at the Horde (Lightning Bolt) to see damage mill its library, mass mill (Traumatize, doubled by Bruvac the Grandiloquent; Glimpse the Unthinkable) to empty it, and a sweeper (Damnation) to clear its creatures, so the survivors' win is reached in a few turns.
+[Main]
+8 Traumatize
+6 Bruvac the Grandiloquent
+6 Glimpse the Unthinkable
+6 Damnation
+8 Lightning Bolt
+14 Island
+8 Swamp
+4 Mountain

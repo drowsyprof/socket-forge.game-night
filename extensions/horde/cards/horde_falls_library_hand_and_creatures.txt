@@ -1,0 +1,17 @@
+Name:Horde Falls: Library, Hand and Creatures
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Submerged Boneyard|OGW
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# MTG Wiki.
+
+T:Mode$ Always | TriggerZones$ Command | CheckSVar$ HordeLeft | SVarCompare$ EQ0 | Execute$ TrigLose | TriggerDescription$ When the Horde's library and hand are empty and it controls no creatures and no spells, the survivors win.
+SVar:TrigLose:DB$ LosesGame | Defined$ You
+SVar:HordeLeft:Count$ValidLibrary Card.YouOwn/Plus.HordeHand
+SVar:HordeHand:Count$ValidHand Card.YouOwn/Plus.HordeBoard
+SVar:HordeBoard:Count$Valid Creature.YouCtrl/Plus.HordeSpells
+SVar:HordeSpells:Count$ValidStack Card.YouCtrl
+
+AI:RemoveDeck:All
+Oracle:When the Horde's library and hand are empty and it controls no creatures and no spells, the survivors win.

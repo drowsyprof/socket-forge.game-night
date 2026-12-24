@@ -1,0 +1,33 @@
+Name:Horde Rules
+ManaCost:no cost
+Types:Effect
+SVar:ArtOf:Grave Titan|M11
+# Part of the Horde's rules (README.md): main.mjs puts the core card and the cards of the chosen rules
+# in the Horde's command zone.
+# The core of every Horde ruleset: the rules all of them share.
+
+# The Horde's turn: no draw.
+R:Event$ BeginPhase | ActiveZones$ Command | ValidPlayer$ You | Phase$ Draw | Skip$ True | Description$ The Horde skips its draw step.
+
+# Horde creatures have haste and attack each combat if able.
+S:Mode$ Continuous | EffectZone$ Command | Affected$ Creature.YouCtrl | AddKeyword$ Haste | Description$ Creatures the Horde controls have haste.
+S:Mode$ MustAttack | EffectZone$ Command | ValidCreature$ Creature.YouCtrl | Description$ Creatures the Horde controls attack each combat if able.
+
+# The Horde has no life total: its life never changes. Damage is dealt to it as usual (lifelink and
+# "whenever this deals damage" see it), and each point mills a card, as the damage's result (a
+# static trigger, not on the stack), infect damage too. Other life loss does nothing, unless
+# Horde Life Loss Mills is in the command zone. Forge checks "can't change life" before it runs
+# life loss replacements (Player.loseLife), so the Horde's life is kept by replacements instead.
+R:Event$ LifeReduced | ActiveZones$ Command | ValidPlayer$ You | IsDamage$ True | Layer$ CantHappen | Description$ The Horde has no life total. Damage dealt to it doesn't change its life.
+R:Event$ LifeReduced | ActiveZones$ Command | ValidPlayer$ You | IsDamage$ False | IsPresent$ Card.namedHorde Life Loss Mills+YouOwn | PresentZone$ Command | PresentCompare$ EQ0 | Layer$ CantHappen | Secondary$ True | Description$ Life loss doesn't change the Horde's life.
+R:Event$ GainLife | ActiveZones$ Command | ValidPlayer$ You | Layer$ CantHappen | Secondary$ True | Description$ The Horde can't gain life.
+T:Mode$ DamageDoneOnce | ValidTarget$ You | TriggerZones$ Command | Static$ True | Execute$ DBMill | TriggerDescription$ Damage dealt to the Horde mills that many cards.
+SVar:DBMill:DB$ Mill | Defined$ You | NumCards$ X
+SVar:X:TriggerCount$DamageAmount
+# Not a Commander player, and no life to run out: commander damage mills like any other damage, and
+# an effect that sets its life can't make it lose.
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ValidLoseReason$ CommanderDamage | Layer$ CantHappen | Description$ The Horde doesn't lose the game for commander damage or for having no life.
+R:Event$ GameLoss | ActiveZones$ Command | ValidPlayer$ You | ValidLoseReason$ LifeReachedZero | Layer$ CantHappen | Secondary$ True | Description$ The Horde doesn't lose the game for having no life.
+
+AI:RemoveDeck:All
+Oracle:The Horde skips its draw step.\nCreatures the Horde controls have haste and attack each combat if able.\nThe Horde has no life total. Damage dealt to the Horde mills that many cards. The Horde doesn't lose the game for commander damage.

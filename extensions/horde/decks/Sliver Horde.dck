@@ -1,0 +1,38 @@
+[metadata]
+Name=Sliver Horde
+Comment=The Sliver Horde by @wobbles in Peter Knudson's Horde Magic: An Open Source Project, October 2011 (https://www.quietspeculation.com/2011/10/horde-magic-an-open-source-project/), as printed: 99 cards, with Metallic Sliver and Planar Cleansing for its Metalic Sliver and Planar Clensing. Uses 45, 60 or 75 cards for one to three survivors and all 99 for four. The article suggests Sliver Overlord at the bottom as an end boss; it isn't in the list.
+Tags=format:hordedeck,horde:library=45/60/75/0,horde:wave=tokens,horde:block=none,horde:hand=yes,horde:tokens=Creature,author:1:@wobbles,source:1:Horde Magic: An Open Source Project (Quiet Speculation 2011)
+[Main]
+55 Metallic Sliver|TMP
+5 Venser's Sliver|TSP
+3 Planar Cleansing|M20
+4 Sinew Sliver|CMM
+4 Muscle Sliver|TMP
+1 Plated Sliver|LGN
+1 Blade Sliver|CMM
+1 Sidewinder Sliver|TSR
+1 Spined Sliver|TSB
+1 Crystalline Sliver|CMM
+1 Frenzy Sliver|FUT
+1 Ghostflame Sliver|TSP
+1 Talon Sliver|TMP
+1 Two-Headed Sliver|CMM
+1 Winged Sliver|CMM
+1 Frenetic Sliver|PLC
+1 Horned Sliver|TMP
+1 Shadow Sliver|TSP
+1 Bonesplitter Sliver|TSR
+1 Fungus Sliver|TSR
+1 Root Sliver|LGN
+1 Shifting Sliver|CMM
+1 Toxin Sliver|LGN
+1 Vampiric Sliver|TSP
+1 Watcher Sliver|TSR
+1 Brood Sliver|CMM
+1 Lymph Sliver|TSR
+1 Might Sliver|CMM
+1 Spitting Sliver|PLC
+1 Battering Sliver|TSR
+1 Fury Sliver|TSR
+1 Virulent Sliver|TSR
+1 Sliver Legion|TSR

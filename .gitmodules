@@ -1,0 +1,6 @@
+[submodule "socket-forge"]
+	path = socket-forge
+	url = https://github.com/drowsyprof/socket-forge.git
+[submodule "socket-forge.js"]
+	path = socket-forge.js
+	url = https://github.com/drowsyprof/socket-forge.js.git
