@@ -2,6 +2,8 @@
 
 Bug reports, fixes and ideas are welcome. For a large change, open an issue first so we can agree on where it belongs.
 
+[The project board](https://github.com/users/drowsyprof/projects/2) has the work planned in all the repositories. Take something from **Ready**: say so on its issue, and we'll assign it to you.
+
 ## Which repository?
 
 | What you want to change | Where |
