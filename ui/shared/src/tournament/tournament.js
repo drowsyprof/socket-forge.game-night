@@ -49,7 +49,7 @@ export function savedLine({ tournament: t }, mode) {
 
 /** Where the tournament is, in words. */
 export function progress(t) {
-  if (t.over) return t.champion === undefined ? 'The tournament is over' : `${t.players[t.champion].name} won the tournament`;
+  if (t.over) return t.champion === undefined ? 'The event is over' : `${t.players[t.champion].name} won the event`;
   const left = (t.matches[t.round - 1] ?? []).filter(m => m.state !== 'over').length;
   return left ? `Round ${t.round}: ${left} ${left === 1 ? 'match' : 'matches'} still playing` : `Round ${t.round} is over`;
 }

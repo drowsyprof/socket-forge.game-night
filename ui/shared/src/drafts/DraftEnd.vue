@@ -25,6 +25,7 @@ async function play(kind) {
     <h2>{{ title }}</h2>
     <p class="msub">Every deck is in and saved. If you go back to the lobby, you can still play with them from there.</p>
     <template v-if="has('event')">
+      <h3 v-if="has('table')">If you play an event</h3>
       <div class="draft-systems" role="radiogroup" aria-label="Kind of event">
         <button v-for="s in SYSTEMS" :key="s.id" role="radio" :aria-checked="system === s.id" :class="{ on: system === s.id }" @click="system = s.id"><b>{{ s.label }}</b><span class="msub">{{ s.sub }}</span></button>
       </div>
@@ -44,6 +45,7 @@ async function play(kind) {
 <style scoped>
 .draft-end { width: min(560px, 92vw); max-height: 86vh; overflow-y: auto; padding: 18px 20px; color: var(--m-text); display: grid; gap: 12px; }
 .draft-end h2 { margin: 0; font-size: 18px; }
+.draft-end h3 { margin: 0; font-size: 14px; }
 .draft-end p { margin: 0; }
 .draft-systems { display: grid; gap: 8px; }
 .mui .draft-systems button { display: grid; gap: 2px; text-align: left; padding: 10px 12px; }

@@ -30,7 +30,7 @@ function anyway() { const msg = lim.illegal?.msg; if (msg) { const { kind, name,
 <template>
   <header class="mhead">
     <button class="mback" @click="store.screen = 'tiles'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>Back</button>
-    <h1>{{ making ? making.title : 'Limited events' }}</h1>
+    <h1>{{ making ? making.title : 'Saved pools' }}</h1>
     <span class="msub">{{ making ? 'Choose what to open. Forge asks the rest: the block, the packs, the cube.' : 'Sealed pools and drafts, as Forge keeps them.' }}</span>
   </header>
   <div v-if="lim.illegal" class="millegal">
@@ -47,8 +47,8 @@ function anyway() { const msg = lim.illegal?.msg; if (msg) { const { kind, name,
       </div>
     </section>
     <section>
-      <h2 class="lim-h">Saved events</h2>
-      <div v-if="!events.length" class="mempty">No events yet. Forge keeps each one you make, and the ones made in Forge show here too.</div>
+      <h2 class="lim-h">Saved pools</h2>
+      <div v-if="!events.length" class="mempty">No pools yet. Forge keeps each one you make, and the ones made in Forge show here too.</div>
       <div v-for="e in events" :key="e.kind + '/' + e.name" class="lim-event">
         <div class="lim-name"><span class="lim-kind">{{ EVENT_KINDS[e.kind] }}</span><b>{{ e.name }}</b>
           <span class="msub">Deck {{ e.deck }} of {{ e.pool }} cards · {{ e.opponents }} {{ e.opponents === 1 ? 'opponent' : 'opponents' }}{{ e.commander ? ' · commander' : '' }}</span>

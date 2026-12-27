@@ -19,6 +19,7 @@ const pool = ref(draft.value.pool ?? 'Block');
 const options = ref(savedOptions());
 if (draft.value.product) options.value.products[pool.value] = draft.value.product;
 watch(options, v => saveOptions(v), { deep: true });
+watch(pool, p => { options.value.pool = p; });
 const items = computed(() => choiceItems(store.draftChoices, pool.value));
 const recent = computed(() => recentItems(items.value, options.value, pool.value));
 const product = computed(() => options.value.products[pool.value] ?? '');

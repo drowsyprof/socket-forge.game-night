@@ -14,11 +14,11 @@ async function goOn(t) { if (await resumeTournament(t.id)) emit('close'); }
 </script>
 
 <template>
-  <div class="mpanel saved-trn" role="dialog" aria-label="Saved tournaments">
-    <h2>Saved tournaments</h2>
-    <span class="msub">A tournament is saved after every game. Going on with one closes this lobby and opens another with its places: whoever sits in a place plays on with its deck.</span>
-    <div v-if="!savedTournaments" class="msub">Loading the tournaments…</div>
-    <div v-else-if="!savedTournaments.length" class="msub">There is no unfinished tournament.</div>
+  <div class="mpanel saved-trn" role="dialog" aria-label="Saved events">
+    <h2>Saved events</h2>
+    <span class="msub">An event is saved after every game. Going on with one closes this lobby and opens another with its places: whoever sits in a place plays on with its deck.</span>
+    <div v-if="!savedTournaments" class="msub">Loading the events…</div>
+    <div v-else-if="!savedTournaments.length" class="msub">There is no unfinished event.</div>
     <ul v-else>
       <li v-for="t in savedTournaments" :key="t.id">
         <div class="saved-trn-one"><b>{{ t.name }}</b><div class="msub">{{ savedLine(t, modeName(t)) }}</div><div class="msub">{{ when(t) }}</div></div>

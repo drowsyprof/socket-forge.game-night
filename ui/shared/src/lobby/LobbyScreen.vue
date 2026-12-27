@@ -11,6 +11,7 @@ import { LENGTHS, missing as whatIsMissing, tableLine, tournamentFormats, twinsO
 import { addSeat, allowAnyDeck, changeFormat, changeSetup, leads, leaveLobby, lobbyGame, me, mySeat, nextGame, startLobby } from './lobbies.js';
 import SceneChoice from './SceneChoice.vue';
 import DraftSetup from '../drafts/DraftSetup.vue';
+import { EVENT_LENGTH } from '../drafts/limited.js';
 import DraftEnd from '../drafts/DraftEnd.vue';
 import { asksLeader, buildDrafted, building, draftEnd, leaderChooses, saveAis, savesAis } from '../drafts/draftEnd.js';
 import InvitePanel from './InvitePanel.vue';
@@ -38,7 +39,7 @@ const twins = computed(() => twinsOf(game.value, setup.value));
 const formats = computed(() => tournamentFormats(game.value, setup.value, store.welcome?.modes));
 const missing = computed(() => whatIsMissing(lobby.value, game.value, store.player));
 const mine = computed(() => me());
-const START = { game: 'Start game', draft: 'Start the draft', tournament: 'Start the tournament' };
+const START = { game: 'Start game', draft: 'Start the draft', tournament: 'Start the event' };
 
 const inviting = ref(false), savedOpen = ref(false), rulesOpen = ref(false), chatOpen = ref(false);
 const savingAis = ref(false);
@@ -55,13 +56,16 @@ const chatUnread = computed(() => (chatOpen.value ? 0 : unread(store.chat, store
       <button v-for="t in twins" :key="t.mode" :class="{ on: t.mode === game.mode }" :aria-pressed="t.mode === game.mode" :disabled="!mayChange" @click="changeSetup({ mode: t.mode })">{{ t.label }}</button>
     </div>
     <label v-else-if="formats.length" class="mright lb-match">Format
-      <select :value="game.mode" :disabled="!mayChange" aria-label="The tournament's format" @change="e => changeFormat(e.target.value)">
+      <select :value="game.mode" :disabled="!mayChange" aria-label="The event's format" @change="e => changeFormat(e.target.value)">
         <option v-for="f in formats" :key="f.mode" :value="f.mode">{{ f.name }}</option>
       </select>
     </label>
-    <div v-else-if="game.drafted" class="mright mseg" role="group" aria-label="What to play with the drafted decks">
+    <div v-else-if="game.drafted" class="mright lobby-drafted">
+      <button v-if="savesAis()" :disabled="savingAis || draftEnd.aiSaved || !store.connected" title="Keeps the decks that Forge's AIs drafted here among your own" @click="keepAis">{{ draftEnd.aiSaved ? 'AI decks saved' : 'Save the AI decks' }}</button>
+      <div class="mseg" role="group" aria-label="What to play with the drafted decks">
       <button :class="{ on: kind === 'game' }" :disabled="!mayChange" @click="changeSetup({ kind: 'game' })">One table</button>
-      <button :class="{ on: kind === 'tournament' }" :disabled="!mayChange" @click="changeSetup({ kind: 'tournament' })">Tournament</button>
+      <button :class="{ on: kind === 'tournament' }" :disabled="!mayChange" @click="changeSetup({ kind: 'tournament', games: EVENT_LENGTH })">Event</button>
+      </div>
     </div>
   </header>
   <div v-if="store.lobbyProblem" class="millegal" role="alert">
@@ -77,7 +81,7 @@ const chatUnread = computed(() => (chatOpen.value ? 0 : unread(store.chat, store
   <div class="mbody lobby">
     <div class="lobby-seats">
       <LobbySeat v-for="s in seats" :key="s.seat" :seat="s" :game="game" :closable="!lobby.resumes && seats.length > game.min" />
-      <section v-if="mayChange && seats.length < game.max" class="seat open" aria-label="Another seat">
+      <section v-if="mayChange && !game.drafted && seats.length < game.max" class="seat open" aria-label="Another seat">
         <div class="seat-who"><span class="mdot"></span>Another seat</div>
         <div class="mart"></div>
         <button @click="addSeat">Add a seat</button>
@@ -90,9 +94,9 @@ const chatUnread = computed(() => (chatOpen.value ? 0 : unread(store.chat, store
   <div v-if="watchers.length" class="msub lobby-watchers">Without a seat: {{ watchers.map(p => p.name).join(', ') }}</div>
   <footer class="mfoot">
     <span class="grow">{{ lobby.status?.text ?? (leaderChooses() || tableLine(lobby)) }}<template v-if="inSetup && lobby.resumes"> · Goes on with round {{ lobby.tournament.round }} of {{ lobby.tournament.rounds }}</template><template v-if="inSetup && leader && missing"> · {{ missing }}</template></span>
-    <button v-if="kind === 'tournament' && mayChange && store.welcome.admin" @click="savedOpen = true">Saved tournaments…</button>
+    <button v-if="kind === 'tournament' && mayChange && store.welcome.admin" @click="savedOpen = true">Saved events…</button>
     <label v-if="kind === 'tournament'" class="lb-match">Kind
-      <select :value="setup.tournament?.system ?? 'swiss'" :disabled="!mayChange" aria-label="Kind of tournament" @change="e => changeSetup({ tournament: { system: e.target.value } })">
+      <select :value="setup.tournament?.system ?? 'swiss'" :disabled="!mayChange" aria-label="Kind of event" @change="e => changeSetup({ tournament: { system: e.target.value } })">
         <option v-for="s in SYSTEMS" :key="s.id" :value="s.id" :title="s.sub">{{ s.label }}</option>
       </select>
     </label>
@@ -105,7 +109,6 @@ const chatUnread = computed(() => (chatOpen.value ? 0 : unread(store.chat, store
       <label v-if="(setup.games ?? 1) > 1 && !game.dealt" class="lb-match" title="Between games, each person may swap cards between their main deck and sideboard, where Forge's rules allow it.">
         <input type="checkbox" :checked="setup.sideboarding !== false" :disabled="!mayChange" @change="e => changeSetup({ sideboarding: e.target.checked })"> Sideboard between games</label>
     </template>
-    <button v-if="savesAis()" :disabled="savingAis || draftEnd.aiSaved || !store.connected" title="Keeps the decks that Forge's AIs drafted here among your own" @click="keepAis">{{ draftEnd.aiSaved ? 'AI decks saved' : 'Save the AI decks' }}</button>
     <SceneChoice />
     <button :aria-label="chatUnread ? `Chat, ${chatUnread} new` : 'Chat'" @click="chatOpen = true">Chat<span v-if="chatUnread" class="chatcount">{{ chatUnread }}</span></button>
     <button v-if="kind !== 'draft'" :title="rulesLine(setup.rules)" @click="rulesOpen = true">Rules…</button>
@@ -114,7 +117,7 @@ const chatUnread = computed(() => (chatOpen.value ? 0 : unread(store.chat, store
     <button v-if="lobby.state === 'playing' && store.state" class="primary" @click="store.screen = 'match'">Back to the game</button>
     <button v-if="leader && lobby.state === 'between'" class="primary" @click="nextGame">{{ lobby.tournament ? 'Next round' : 'Next game' }}</button>
     <button v-else-if="building()" class="primary" @click="buildDrafted">Finish your deck</button>
-    <button v-else-if="leader && inSetup" class="primary" :disabled="!store.connected || !!missing" :title="missing" @click="startLobby">{{ lobby.resumes ? 'Go on with the tournament' : START[kind] }}</button>
+    <button v-else-if="leader && inSetup" class="primary" :disabled="!store.connected || !!missing" :title="missing" @click="startLobby">{{ lobby.resumes ? 'Go on with the event' : START[kind] }}</button>
     <button v-else-if="mySeat() && lobby.state !== 'playing'" :class="{ primary: !mine?.ready }" :disabled="!mine?.deck && !game.dealt && !lobby.resumes && kind !== 'draft'" @click="attempt('ready', { ready: !mine.ready })">{{ mine?.ready ? 'Not ready after all' : 'Ready' }}</button>
   </footer>
   <div v-if="asksLeader()" class="veil"><DraftEnd /></div>
@@ -129,5 +132,6 @@ const chatUnread = computed(() => (chatOpen.value ? 0 : unread(store.chat, store
 .lobby-seats { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); grid-auto-rows: minmax(max-content, 1fr); gap: 16px; overflow-y: auto; }
 .lobby > :not(.lobby-seats) { flex: 0 0 min(420px, 45%); max-width: none; overflow-y: auto; }
 @media (max-width: 760px) { .lobby { flex-direction: column; overflow-y: auto; } .lobby-seats, .lobby > :not(.lobby-seats) { flex: none; overflow: visible; } }
+.lobby-drafted { display: flex; align-items: center; gap: 12px; }
 .lobby-watchers { padding: 0 24px 8px; }
 </style>

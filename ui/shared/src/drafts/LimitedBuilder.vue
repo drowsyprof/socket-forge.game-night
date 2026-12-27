@@ -2,7 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue';
 import { store } from '../store.js';
 import { attempt } from '../connection.js';
-import { finishDeck } from './draftEnd.js';
+import { building, finishDeck } from './draftEnd.js';
 import { cardImage } from '../cards/images.js';
 import { BASICS, MIN_DECK, POOL_COLORS, addToDeck, chooseCommander, choosePartner, commandersOf, deckCards, fitsPool, mainCount, newBuilder, partnerChoices, poolLeft, previewSpot, removeFromDeck, limitedDeck, startDeck, toggleCommander } from './limited.js';
 import { deckBuilder, conquestMain, mainSize } from '../conquest/conquest.js';
@@ -46,7 +46,12 @@ function add(name) { if (addToDeck(b.value, name)) dirty.value = true; }
 function drop(name) { if (removeFromDeck(b.value, name)) dirty.value = true; }
 function command(name) { if (!b.value.fixedCommander && toggleCommander(b.value, name)) dirty.value = true; }
 const legendary = c => !props.conquest && !candidates.value && /Legendary/.test(c.type ?? '') && /Creature|Planeswalker/.test(c.type ?? '');
+const saving = ref(false);
 async function save() {
+  saving.value = true;
+  try { await keep(); } finally { saving.value = false; }
+}
+async function keep() {
   const v = b.value;
   if (props.conquest) await attempt('saveConquestDeck', { commander: v.commanderCard.name, set: v.commanderCard.set, main: conquestMain(v) });
   else if (source.value.lobby) {
@@ -79,8 +84,8 @@ function unhover() { preview.value = null; }
     <h1 v-else>{{ source?.name ?? 'Deck' }}</h1>
     <span class="msub">{{ source?.problem && !dirty && size >= minMain ? source.problem : '' }}</span>
     <div class="mright">
-      <span class="msub">{{ dirty ? 'Not saved yet' : source?.lobby ? 'The lobby has your deck' : 'Saved in Forge' }}</span>
-      <button class="primary" :disabled="!b || !store.connected" @click="save">{{ source?.lobby ? 'Finish deck' : 'Save deck' }}</button>
+      <span class="msub">{{ dirty || (source?.lobby && building()) ? 'Not finished yet' : source?.lobby ? 'The lobby has your deck' : 'Saved in Forge' }}</span>
+      <button class="primary" :disabled="!b || saving || !store.connected" @click="save">{{ saving ? 'Saving…' : source?.lobby ? 'Finish deck' : 'Save deck' }}</button>
     </div>
   </header>
   <div v-if="b" class="mbody lb">

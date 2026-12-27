@@ -24,10 +24,10 @@ const pct = v => (v === undefined ? '' : `${Math.round(v)}%`);
 <template>
   <header class="mhead">
     <button class="mback" @click="store.screen = 'lobby'">Back to the lobby</button>
-    <h1>{{ store.lobby?.name ?? 'Tournament' }}</h1>
+    <h1>{{ store.lobby?.name ?? 'Event' }}</h1>
     <span v-if="t" class="msub">{{ systemLabel(t.system) }} · {{ t.players.length }} players · {{ t.games === 1 ? '1 game a match' : `best of ${t.games}` }} · {{ t.over ? 'finished' : `round ${t.round} of ${t.rounds}` }}</span>
   </header>
-  <div v-if="!t" class="mbody"><div class="mempty">There is no tournament in this lobby.</div></div>
+  <div v-if="!t" class="mbody"><div class="mempty">There is no event in this lobby.</div></div>
   <div v-else class="mbody trh">
     <section class="mpanel trh-next" aria-label="Next">
       <b class="grow">{{ progress(t) }}</b>

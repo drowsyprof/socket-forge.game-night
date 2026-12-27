@@ -49,7 +49,7 @@ export function gameOf(lobby, modes = []) {
   const seats = lobby?.seats?.filter(s => s.for !== 'closed') ?? [];
   const name = drafted ? 'Drafted decks' : added?.name ?? (setup.allowIllegal && ['constructed', 'commander'].includes(mode) ? 'Kitchen Table' : formatName(mode));
   const teams = !setup.twoHeadedGiant && new Set(seats.map(s => s.team).filter(t => t !== undefined)).size > 1;
-  const table = setup.kind === 'tournament' ? 'Tournament' : setup.kind === 'draft' ? 'Booster draft'
+  const table = setup.kind === 'tournament' ? 'Event' : setup.kind === 'draft' ? 'Booster draft'
     : setup.twoHeadedGiant ? 'Two-Headed Giant' : teams ? 'Team vs. Team' : variants.map(v => VARIANT_NAMES[v]).join(', ') || null;
   return {
     mode, added, name, commander, teams: teams || !!setup.twoHeadedGiant, drafted,

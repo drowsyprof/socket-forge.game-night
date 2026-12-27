@@ -138,7 +138,7 @@ export function seconds(v, otherwise) {
   return Math.min(3600, Math.floor(n));
 }
 
-export const DEFAULT_OPTIONS = { products: {}, packs: {}, picks: 'SET', pickSeconds: 60, graceSeconds: 120, recent: {} };
+export const DEFAULT_OPTIONS = { pool: 'Block', products: {}, packs: {}, picks: 'SET', pickSeconds: 60, graceSeconds: 120, recent: {} };
 
 /**
  * The startTableDraft message's `setup` for the lobby's options, or null when the pool still needs
@@ -164,11 +164,13 @@ export function setupFor(pool, options, { block = null, others = true } = {}) {
 }
 
 /**
- * What a new lobby drafts before its leader has chosen: the tile's product, else what they drafted last
- * from the pool, else the first that Forge has.
+ * What a new lobby drafts before its leader has chosen: the pool they drafted from last, and from it the
+ * tile's product, else what they drafted last, else the first that Forge has.
  */
 export function firstDraft(choices, { pool, product }, options) {
-  if (!needsProduct(pool)) return { pool, ...setupFor(pool, options) };
+  const last = needsProduct(options.pool) && !setupFor(options.pool, options) ? 'Block' : options.pool;
+  pool ??= last;
+  if (!listed(pool)) return { pool, ...setupFor(pool, options) };
   const items = choiceItems(choices, pool);
   const item = [product, options.products[pool]].map(id => items.find(i => i.id === id)).find(Boolean) ?? items[0];
   const block = item?.block ?? null;

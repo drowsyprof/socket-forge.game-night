@@ -33,10 +33,6 @@
     "art": "Found Footage|DSK",
     "at": "41% 0%"
   },
-  "main/tournament": {
-    "art": "Arena of Glory|MH3",
-    "at": "35% 50%"
-  },
   "options/engine": {
     "art": "Mystic Forge|M20",
     "at": "64% 100%"
@@ -68,6 +64,10 @@
   },
   "play/constructed/creaturefeature": {
     "at": "49% 20%"
+  },
+  "play/events": {
+    "art": "Arena of Glory|MH3",
+    "at": "35% 50%"
   },
   "play/kitchentable": {
     "at": "43% 0%"
