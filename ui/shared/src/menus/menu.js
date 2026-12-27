@@ -106,6 +106,7 @@ export function menuTree({ desktop = false, startsAdventure = false, decks = [],
       ui === 'controller'
         ? { id: 'mouse', label: 'Mouse View', tag: 'You', art: "Wizard's Rockets|TMP", sub: 'Leave the controller view for the one made for a mouse and keyboard', go: { ui: 'main' } }
         : { id: 'controller', label: 'Controller View', tag: 'You', art: 'Pilgrim\'s Eye|WWK', sub: 'Game Night for a game controller, on a television or a handheld', go: { ui: 'controller' } },
+      ...(ui === 'controller' ? [{ id: 'controllers', label: 'Controllers', tag: 'You', art: 'Unwinding Clock|NPH', sub: "Set up a controller whose buttons do the wrong thing", go: { screen: 'controllers' } }] : []),
       { id: 'images', label: 'Card Images', tag: 'Forge', art: 'Scrying Sheets|CSP', sub: "Forge's Download Card Images · get every picture ahead of time, or a format's or some sets'",
         go: { cardImages: true } },
       { id: 'engine', label: 'Forge Engine', tag: 'Forge', art: 'Great Furnace|MRD', sub: "Which fork of Forge's rules engine the app runs on: the default, Forge's main repository or any fork",
@@ -269,7 +270,8 @@ export const DETAILS = {
   'options/llm': { about: "Large language models are experimental here. On, the desktop app can add an LLM such as Claude, Codex or a local Ollama model to your lobby, and Accessibility has AI annotations, an AI's advice at each of your decisions. Off, the app offers none of it. A lobby always says which players are LLMs." },
   'options/profile': { about: "The name you play under and your portrait, one of Forge's player avatars. Every lobby sits you down with them, on any server." },
   'options/accessibility': { about: "Turn and priority markers put a gold ribbon and ring on the portrait of the player whose turn it is, a gold edge around their board, and a blue chip on whoever the game is waiting on. Each person sets these for themselves." },
-  'options/controller': { about: "Every screen, larger, and a match drawn for a screen across the room. An Xbox controller or any like it plays it all, and the bar at the bottom says what each button does. This device opens in it from now on, until you leave it under Options." },
+  'options/controller': { about: "Every screen, larger, and a match drawn for a screen across the room. An Xbox controller or any like it plays it all, and the bar at the bottom says what each button does. Pressing a button on a controller offers it too. This device opens in it from now on, until you leave it under Options." },
+  'options/controllers': { about: "Most controllers work at once. For one that doesn't, press each of its buttons when asked, and this browser remembers where they are." },
   'options/images': { about: "Forge's own Download Card Images. Choose every set, a format or some sets; it counts the printings that have a picture and downloads the rest into Forge's image cache, which every Forge on this computer shares. Without it, each picture is downloaded the first time a card is shown." },
   'options/updates': { about: 'Asks the release page for a newer version. It asks again about a version you turned down before, and asks before downloading and before installing. It never restarts during a game.' },
 

@@ -32,7 +32,7 @@ const OPEN = {
 };
 
 /** The screens that need nothing from Forge. */
-const WITHOUT_FORGE = ['join', 'profile', 'accessibility', 'llmContent', 'sound', 'prompts', 'forgeEngine'];
+const WITHOUT_FORGE = ['join', 'profile', 'accessibility', 'llmContent', 'sound', 'prompts', 'forgeEngine', 'controllers'];
 const needsForge = go => !go.menu && !go.ui && !go.updates && !WITHOUT_FORGE.includes(go.screen);
 
 /** Whether the server's Forge has loaded. */

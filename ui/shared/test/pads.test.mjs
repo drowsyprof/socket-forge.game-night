@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BUTTONS, Presses, held, scrolling } from '../src/pads.js';
+import { BUTTONS, Presses, held, scrolling } from '../src/pads/pads.js';
 
 /** A controller with the standard mapping, with these buttons down. */
 const pad = (down = [], axes = [0, 0, 0, 0]) => ({ connected: true, axes, buttons: BUTTONS.map(name => ({ pressed: down.includes(name), value: 0 })) });

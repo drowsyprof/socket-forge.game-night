@@ -180,4 +180,6 @@ test('Options offers the controller UI, and in it the way back', () => {
   assert.deepEqual(ui('controller'), { ui: 'controller' });
   assert.equal(ui('mouse'), undefined);
   assert.deepEqual(ui('mouse', { ui: 'controller' }), { ui: 'main' });
+  assert.equal(ui('controllers'), undefined);
+  assert.deepEqual(ui('controllers', { ui: 'controller' }), { screen: 'controllers' });
 });
