@@ -57,6 +57,9 @@ export function progress(t) {
 /** This player's match of the round being played, or null. */
 export const myMatch = (t, player) => t?.matches[t.round - 1]?.find(m => m.players.some(i => t.players[i].player === player)) ?? null;
 
+/** Whether this player's match waits for its next game, which starts once its players are ready. */
+export const nextGameWaits = (t, player) => myMatch(t, player)?.state === 'between';
+
 /** Their match's result, once it has one: "You won 2–1 against Bob". */
 export function matchResult(t, player) {
   const m = myMatch(t, player);

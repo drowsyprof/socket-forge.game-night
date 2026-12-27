@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { store } from '../store.js';
 import { attempt } from '../connection.js';
 import { leads, me, nextGame } from '../lobby/lobbies.js';
-import { ordinal, progress, roundRows, roundTitle, standingRows, systemLabel } from './tournament.js';
+import { nextGameWaits, ordinal, progress, roundRows, roundTitle, standingRows, systemLabel } from './tournament.js';
 
 // The lobby's tournament: the standings and each round's matches, those being played with their
 // games so far. A bracket's rounds stand side by side. Between rounds everyone says they are ready.
@@ -18,6 +18,7 @@ const rounds = computed(() => {
 const standings = computed(() => standingRows(t.value, player.value));
 const between = computed(() => store.lobby.state === 'between');
 const mine = computed(() => me());
+const waits = computed(() => nextGameWaits(t.value, player.value));
 const pct = v => (v === undefined ? '' : `${Math.round(v)}%`);
 </script>
 
@@ -32,6 +33,7 @@ const pct = v => (v === undefined ? '' : `${Math.round(v)}%`);
     <section class="mpanel trh-next" aria-label="Next">
       <b class="grow">{{ progress(t) }}</b>
       <button v-if="store.state && !store.gameOver" class="primary" @click="store.screen = 'match'">Back to your game</button>
+      <button v-if="waits && mine" class="primary" :disabled="mine.ready || !store.connected" @click="attempt('ready', { ready: true })">{{ mine.ready ? 'Waiting for your opponent' : 'Play the next game' }}</button>
       <button v-if="between && mine && !leads()" :class="{ primary: !mine.ready }" @click="attempt('ready', { ready: !mine.ready })">{{ mine.ready ? 'Ready: waiting for the others' : 'Ready for the next round' }}</button>
       <button v-if="between && leads()" class="primary" :disabled="!store.connected" @click="nextGame">Play the next round</button>
     </section>

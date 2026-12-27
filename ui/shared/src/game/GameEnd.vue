@@ -11,7 +11,7 @@ import { startPuzzle, openPuzzles } from '../puzzles/actions.js';
 import { me, leads, nextGame } from '../lobby/lobbies.js';
 import { nextRound as nextLimitedRound, quitRun } from '../drafts/actions.js';
 import { continueQuest, quitQuestMatch } from '../quest/actions.js';
-import { matchResult, myMatch, progress } from '../tournament/tournament.js';
+import { matchResult, nextGameWaits, progress } from '../tournament/tournament.js';
 import { conquestEnd } from '../conquest/actions.js';
 import { game } from './game.js';
 import { bangOf, ROLES, roleName, sideWords, revealed } from '../modes/bang.js';
@@ -40,7 +40,7 @@ function leave() { emit('done'); leaveTable(); store.screen = 'menu'; }
 // tournament each match goes on by itself once its two players are ready.
 const lobby = computed(() => store.lobby);
 const tournament = computed(() => lobby.value?.tournament ?? null);
-const between = computed(() => (tournament.value ? myMatch(tournament.value, store.player)?.state === 'between' : lobby.value?.state === 'between'));
+const between = computed(() => (tournament.value ? nextGameWaits(tournament.value, store.player) : lobby.value?.state === 'between'));
 const mine = computed(() => me());
 const starts = computed(() => leads() && !tournament.value);
 const waitingOn = computed(() => (starts.value ? lobby.value.seats.map(s => lobby.value.players.find(p => p.id === s.player && p.id !== store.player && !p.ready)?.name).filter(Boolean) : []));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchResult, myMatch, ordinal, progress, roundRows, roundTitle, savedLine, standingRows } from '../src/tournament/tournament.js';
+import { matchResult, myMatch, nextGameWaits, ordinal, progress, roundRows, roundTitle, savedLine, standingRows } from '../src/tournament/tournament.js';
 
 // Ann (p1), Bo (p2) and one of Forge's AI, after a first round in which the AI had the bye.
 const swiss = {
@@ -48,4 +48,13 @@ test("a bracket's last rounds have names", () => {
 
 test('a saved tournament in one line', () => {
   assert.equal(savedLine({ tournament: swiss }, 'Creature Feature'), 'Creature Feature · Swiss · round 1 of 3 · Ann, Bo, Forge');
+});
+
+test("a player's match waits for its next game only between its games", () => {
+  const between = { ...playing, matches: [[{ ...playing.matches[0][0], state: 'between' }, playing.matches[0][1]]] };
+  assert.equal(nextGameWaits(between, 'p1'), true);
+  assert.equal(nextGameWaits(between, 'p9'), false, 'someone watching');
+  assert.equal(nextGameWaits(playing, 'p1'), false);
+  assert.equal(nextGameWaits(swiss, 'p1'), false, 'their match is over');
+  assert.equal(nextGameWaits(null, 'p1'), false);
 });
