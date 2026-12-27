@@ -1,7 +1,8 @@
 // Runs the controller: reads its presses, and gives each to the focus (focus.js) or to the control it
 // stands for (controls.js).
 import { reactive, watch } from 'vue';
-import { DIRECTIONS, KEYS, Presses, scrolling } from './pads.js';
+import { DIRECTIONS, KEYS, Presses, scrolling } from '../../shared/src/pads/pads.js';
+import { controllers, hearControllers, layoutOf } from '../../shared/src/pads/setup.js';
 import { focused, move, press, scroller, settle } from './focus.js';
 import { controlFor, hints } from './controls.js';
 
@@ -63,15 +64,18 @@ function onKey(e) {
 }
 
 export function startController() {
-  const presses = new Presses();
+  const presses = new Presses({ layoutOf });
   let before = performance.now();
   setInterval(() => {
     const now = performance.now(), passed = (now - before) / 1000;
     before = now;
     const pads = [...navigator.getGamepads()].filter(p => p?.connected);
     if (pads.length) pad.seen = true;
-    for (const button of presses.read(pads, now)) act(button);
-    const y = scrolling(pads);
+    // While a controller is being set up, its buttons only answer that.
+    const settingUp = !!controllers.setup;
+    hearControllers(pads, now);
+    for (const button of presses.read(pads, now)) if (!settingUp) act(button);
+    const y = settingUp ? 0 : scrolling(pads, layoutOf);
     if (y) scroller(focused.value)?.scrollBy(0, y * SCROLL * passed);
   }, READ_MS);
   setInterval(follow, FOLLOW_MS);

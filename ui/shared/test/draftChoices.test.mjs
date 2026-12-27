@@ -149,4 +149,8 @@ test("a new draft lobby starts with the tile's product, else the last one drafte
   assert.equal(firstDraft(choices, { pool: 'Block' }, options).product, 'Innistrad');
   assert.equal(firstDraft(choices, { pool: 'Block' }, DEFAULT_OPTIONS).product, 'Bloomburrow');
   assert.equal(firstDraft(choices, { pool: 'Full' }, options).product, undefined, 'the full card pool has none');
+  assert.equal(firstDraft(choices, {}, options).pool, 'Block', 'a set, until they drafted something else');
+  assert.equal(firstDraft(choices, {}, { ...options, pool: 'Full' }).pool, 'Full');
+  assert.deepEqual(firstDraft(choices, {}, { ...options, pool: 'Import', products: { Import: 'thepaupercube' } }).product, 'thepaupercube');
+  assert.equal(firstDraft(choices, {}, { ...options, pool: 'Import' }).pool, 'Block', "a cube without its id can't be drafted");
 });

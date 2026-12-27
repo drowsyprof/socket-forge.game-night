@@ -5,6 +5,7 @@ import { skinOf } from '../../shared/src/menus/menu.js';
 import { screenFor } from '../../shared/src/adventure/adventure.js';
 import MenuScreens from '../../shared/src/menus/MenuScreens.vue';
 import AnnotationBar from '../../shared/src/annotations/AnnotationBar.vue';
+import ControllerOffer from '../../shared/src/pads/ControllerOffer.vue';
 import MatchScreen from './MatchScreen.vue';
 import AskDialog from '../../shared/src/game/AskDialog.vue';
 import SideboardDialog from '../../shared/src/game/SideboardDialog.vue';
@@ -25,6 +26,7 @@ const screen = computed(() => screenFor(store.welcome, store.screen));
   <!-- What an extension's mode asks the player. -->
   <ModeQuestion />
   <ConfirmDialog />
+  <ControllerOffer />
   <!-- Sideboarding between a match's games. -->
   <SideboardDialog />
   <!-- AI annotations (Options → Accessibility): the AI's advice on this player's decisions, under the table. -->

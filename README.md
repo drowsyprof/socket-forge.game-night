@@ -11,7 +11,7 @@ Forge runs the rules, the cards and the AI. [Socket Forge](https://github.com/dr
 - **Forge's own games:** Constructed, Commander and its relatives, drafts, Sealed, Quest, Planar Conquest, gauntlets, puzzles and Adventure.
 - **Playing together:** invite people by link or by a code, on your network or over the internet. They need a browser, or the app.
 - **Modes of our own:** cooperative Horde, BANG! Magic (hidden roles), Hunted by Garruk, Pendragon, Pauper Commander, Creature Feature, Pack Wars and Booster Blitz.
-- **Tournaments:** single elimination, Swiss or round robin, saved after every game.
+- **Events:** single elimination, Swiss or round robin, saved after every game, with your own decks or the ones you just drafted together.
 - **Three screens:** for a computer, a phone, and a game controller.
 - **Optional LLM features,** off until you turn them on: LLM players for social games, and advice in large type for people who find busy boards hard to follow. [How LLMs are used here](LLM-DISCLOSURE.md) explains both.
 

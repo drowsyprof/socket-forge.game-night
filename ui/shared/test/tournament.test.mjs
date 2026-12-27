@@ -27,8 +27,8 @@ test("the standings mark the page's own player", () => {
 test('where the tournament is, in words', () => {
   assert.equal(progress(playing), 'Round 1: 1 match still playing');
   assert.equal(progress(swiss), 'Round 1 is over');
-  assert.equal(progress({ ...swiss, over: true, champion: 0 }), 'Ann won the tournament');
-  assert.equal(progress({ ...swiss, over: true }), 'The tournament is over');
+  assert.equal(progress({ ...swiss, over: true, champion: 0 }), 'Ann won the event');
+  assert.equal(progress({ ...swiss, over: true }), 'The event is over');
 });
 
 test("a player's own match and its result", () => {

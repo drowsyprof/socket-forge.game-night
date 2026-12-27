@@ -25,6 +25,7 @@ import SealedSetup from '../drafts/SealedSetup.vue';
 import LimitedScreen from '../drafts/LimitedScreen.vue';
 import DraftScreen from '../drafts/DraftScreen.vue';
 import LimitedBuilder from '../drafts/LimitedBuilder.vue';
+import ControllersScreen from '../pads/ControllersScreen.vue';
 import PuzzleList from '../puzzles/PuzzleList.vue';
 import CardImagesScreen from '../cards/CardImagesScreen.vue';
 import ForgeEngineScreen from '../app/ForgeEngineScreen.vue';
@@ -73,6 +74,7 @@ const lost = computed(() => !store.lobby && ['lobby', 'tournament'].includes(scr
   <GameRulesScreen v-else-if="screen === 'gameRules'" />
   <PromptsScreen v-else-if="screen === 'prompts'" />
   <SoundScreen v-else-if="screen === 'sound'" />
+  <ControllersScreen v-else-if="screen === 'controllers'" />
   <SealedSetup v-else-if="screen === 'sealed'" />
   <LimitedScreen v-else-if="screen === 'limited'" />
   <DraftScreen v-else-if="screen === 'draft'" />

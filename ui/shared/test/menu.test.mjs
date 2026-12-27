@@ -14,7 +14,7 @@ test('an unknown skin falls back to the default', () => {
 test('every main menu entry either opens something or says why not', () => {
   for (const e of MAIN_MENU) assert.ok(e.go || e.lock, e.id);
   assert.deepEqual(MAIN_MENU.find(e => e.id === 'join').go, { screen: 'join' });
-  assert.deepEqual(MAIN_MENU.map(e => e.id), ['campaign', 'play', 'join', 'tournament', 'puzzles', 'decks', 'records', 'options'], 'opens on Campaign; Join a game follows Play');
+  assert.deepEqual(MAIN_MENU.map(e => e.id), ['campaign', 'play', 'join', 'puzzles', 'decks', 'records', 'options'], 'opens on Campaign; Join a game follows Play');
 });
 
 test("a mode that the server doesn't have is locked", () => {
@@ -118,8 +118,10 @@ test('Puzzles is on the main menu; Play has no puzzles', () => {
 test('Play groups every game by the rules in docs/menus.md', () => {
   const tree = menuTree();
   const ids = path => tree[path].entries.map(e => e.id);
-  assert.deepEqual(ids('play'), ['constructed', 'limited', 'commander', 'variants', 'challenges', 'kitchentable']);
+  assert.deepEqual(ids('play'), ['constructed', 'limited', 'commander', 'variants', 'challenges', 'events', 'kitchentable']);
   assert.deepEqual(games('play').kitchentable, { mode: 'constructed', allowIllegal: true }, 'any deck, unchecked');
+  assert.deepEqual(ids('play/limited'), ['draft', 'sealed', 'winston', 'jumpstart', 'minigames', 'pools'], 'what to draft is chosen in the lobby');
+  assert.equal(games('play/limited').draft.kind, 'draft');
   // Formats that only add deck rules sit under their family; who made them is a tag.
   for (const id of ['open', 'standard', 'premodern', 'pauper', 'creaturefeature']) assert.ok(ids('play/constructed').includes(id), id);
   for (const id of ['duelcommander', 'brawl', 'predh', 'paupercommander', 'pendragon']) assert.ok(ids('play/commander').includes(id), id);
@@ -144,12 +146,11 @@ test('Team tiles set their table; the Commander versions play as Commander', () 
   assert.deepEqual([versus.teamvsteam.table, versus.teamvsteamcommander.mode], ['2v2', 'commander']);
 });
 
-test('Campaign opens the Gauntlet and Commander Gauntlet screens; a tournament is a lobby, from the main menu', () => {
+test('Campaign opens the Gauntlet and Commander Gauntlet screens; an event is a lobby, from Play', () => {
   const entries = menuTree().campaign.entries;
   assert.deepEqual(entries.find(e => e.id === 'gauntlet').go, { gauntlet: 'gauntlet' });
   assert.deepEqual(entries.find(e => e.id === 'commandergauntlet').go, { gauntlet: 'commander' });
-  assert.ok(!entries.some(e => e.id === 'tournament'));
-  const t = MAIN_MENU.find(e => e.id === 'tournament');
+  const t = menuTree().play.entries.find(e => e.id === 'events');
   assert.equal(t.go.game.kind, 'tournament');
   assert.ok(!t.lock);
   assert.ok(!t.soon);
@@ -160,7 +161,7 @@ test('every game mode says who it is for and how it plays', () => {
   for (const [path, node] of Object.entries(tree)) {
     if (path === 'options') continue;
     for (const e of node.entries) {
-      if (e.id === 'events') continue;
+      if (e.id === 'pools') continue;
       assert.ok(e.players, `${path}/${e.id}: players`);
       assert.ok(e.about, `${path}/${e.id}: about`);
     }
@@ -180,4 +181,6 @@ test('Options offers the controller UI, and in it the way back', () => {
   assert.deepEqual(ui('controller'), { ui: 'controller' });
   assert.equal(ui('mouse'), undefined);
   assert.deepEqual(ui('mouse', { ui: 'controller' }), { ui: 'main' });
+  assert.equal(ui('controllers'), undefined);
+  assert.deepEqual(ui('controllers', { ui: 'controller' }), { screen: 'controllers' });
 });

@@ -8,7 +8,8 @@ import { menuTree, menuBack } from './menu.js';
 import { uiAt } from '../app/uiMode.js';
 
 // One branch of the menu tree (menu.js menuTree: Play, its groups, Campaign) as a
-// row of tiles. A click focuses a tile; the panel below says what it is and opens it.
+// row of tiles. A click opens a tile, and the panel below says what the one under the pointer or in
+// focus is. A click on one that can't open shows why.
 const node = computed(() => menuTree({
   ui: uiAt(location.pathname),
   desktop: !!window.gameNight,
@@ -31,6 +32,8 @@ const adventureStatus = computed(() => {
   return a.state === 'failed' ? a.message : ADVENTURE_STATUS[a.state];
 });
 const focusId = ref(null);
+const busy = e => !store.connected || (e.id === 'adventure' && ['asked', 'starting', 'ready'].includes(store.adventureStart?.state));
+function choose(e) { focusId.value = e.id; if (e.go && !busy(e)) openMenu(e.go); }
 watch(() => store.menu, () => { focusId.value = null; });
 const current = computed(() => entries.value.find(e => e.id === focusId.value) ?? entries.value[0]);
 // The server lists our sets and Forge's blocks when asked; ask once it can answer.
@@ -46,8 +49,8 @@ watch(forgeReady, ready => { if (ready) { attempt('listBlocks'); if (!store.deck
   </header>
   <div class="mbody sp">
     <div class="sp-row" :class="{ many: entries.length > 4 }">
-      <button v-for="e in entries" :key="e.id" class="sp-tile" :data-pad-home="e === current ? '' : null" :class="{ on: e === current, off: !e.go, soon: e.soon, needs: e.needsDeck }" :aria-pressed="e === current"
-        @click="focusId = e.id" @dblclick="openMenu(e.go)">
+      <button v-for="e in entries" :key="e.id" class="sp-tile" :data-pad-home="e === current ? '' : null" :class="{ on: e === current, off: !e.go, soon: e.soon, needs: e.needsDeck }" :aria-disabled="!e.go || busy(e)"
+        @mouseenter="focusId = e.id" @focus="focusId = e.id" @click="choose(e)">
         <div class="mart"><TileArt :entry="e" />
           <span v-if="e.soon" class="sp-flag">Coming soon…</span>
           <span v-else-if="e.needsDeck" class="sp-flag">{{ e.needsDeck }}</span>
@@ -65,9 +68,7 @@ watch(forgeReady, ready => { if (ready) { attempt('listBlocks'); if (!store.deck
         <p>{{ current.about ?? current.sub }}</p>
         <p v-if="current.id === 'adventure' && adventureStatus" class="sp-status" :class="{ bad: store.adventureStart?.state === 'failed' }">{{ adventureStatus }}</p>
       </div>
-      <button v-if="current.go" class="primary" :disabled="!store.connected || (current.id === 'adventure' && ['asked', 'starting', 'ready'].includes(store.adventureStart?.state))"
-        @click="openMenu(current.go)">Choose</button>
-      <span v-else class="mlock">{{ current.lock }}</span>
+      <span v-if="!current.go" class="mlock">{{ current.lock }}</span>
     </section>
   </div>
 </template>

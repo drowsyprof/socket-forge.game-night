@@ -79,9 +79,9 @@ function morePuzzles() { emit('done'); store.gameOver = null; openPuzzles(); }
     <div v-if="tournament" class="endsub"><b>{{ matchResult(tournament, store.player) ?? matchLine(store.gameOver.match) }}</b> · {{ progress(tournament) }}</div>
     <div v-else-if="lobby.status?.text ?? matchLine(store.gameOver.match)" class="endsub"><b>{{ lobby.status?.text ?? matchLine(store.gameOver.match) }}</b></div>
     <div class="endbtns">
-      <button v-if="between && !watchingSeat" @click="toLobby">{{ tournament ? 'The tournament' : 'The lobby' }}</button>
+      <button v-if="between && !watchingSeat" @click="toLobby">{{ tournament ? 'The event' : 'The lobby' }}</button>
       <button v-if="between && mine" class="primary" :disabled="(!starts && mine.ready) || !!waitingOn.length" @click="goOn">{{ !starts && mine.ready ? 'Waiting for the others' : waitingOn.length ? `Waiting for ${waitingOn.join(', ')}` : 'Next game' }}</button>
-      <button v-else class="primary" @click="toLobby">{{ tournament ? 'Back to the tournament' : 'Back to the lobby' }}</button>
+      <button v-else class="primary" @click="toLobby">{{ tournament ? 'Back to the event' : 'Back to the lobby' }}</button>
     </div>
   </template>
   <div v-if="store.limited.run?.played" class="endsub">{{ store.limited.run.event }} · {{ runLine(store.limited.run) }}</div>

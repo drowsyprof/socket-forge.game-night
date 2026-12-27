@@ -12,6 +12,7 @@ import SideboardDialog from '../../shared/src/game/SideboardDialog.vue';
 import ConfirmDialog from '../../shared/src/app/ConfirmDialog.vue';
 import ModeQuestion from '../../shared/src/modes/ModeQuestion.vue';
 import QuestShown from '../../shared/src/quest/QuestShown.vue';
+import PadSetup from '../../shared/src/pads/PadSetup.vue';
 import ControllerMatch from './ControllerMatch.vue';
 import PadBar from './PadBar.vue';
 
@@ -29,6 +30,7 @@ const press = ref(null);
     <ConfirmDialog />
     <SideboardDialog />
     <QuestShown />
+    <PadSetup />
     <div class="toasts page"><div v-for="t in store.toasts" :key="t.id" class="toast" :class="t.kind">{{ t.title ? t.title + ': ' : '' }}{{ t.message }}</div></div>
   </div>
   <PadBar :press="screen === 'match' ? press : null" />

@@ -41,7 +41,7 @@ function back() { store.screen = 'tiles'; }
   <div v-else class="mbody access rules" style="flex-direction: column; gap: 16px; overflow-y: auto">
     <section class="mpanel">
       <strong>Rules for every game</strong>
-      <span class="msub">Games with no lobby play by these: Adventure, Quest, gauntlets, Planar Conquest, puzzles, limited events and tournaments. A lobby starts from them and can change them for its own game.</span>
+      <span class="msub">Games with no lobby play by these: Adventure, Quest, gauntlets, Planar Conquest, puzzles, Sealed pools and Quest's tournaments. A lobby starts from them and can change them for its own game.</span>
       <label class="rrow">Mulligan
         <select :value="rules.mulligan" @change="rule('mulligan', $event.target.value)">
           <option v-for="m in choices.mulligan" :key="m" :value="m">{{ RULE_WORDS.mulligan[m] ?? m }}</option>

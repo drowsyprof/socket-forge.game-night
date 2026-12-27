@@ -107,7 +107,7 @@ const rules = computed(() => rulesCards(props.player));
       <TurnFire v-if="active && !player.lost" />
       <img v-if="player.avatar" class="avatar" :class="{ pixel: player.pixelArt }" :src="fileUrl(player.avatar)" alt="" draggable="false">
       <span v-if="bangRole" class="rolebadge" :class="bangRole">{{ ROLES[bangRole].badge }} {{ roleName(bangRole) }}</span>
-      <span v-else class="initial">{{ player.name[0] }}</span>
+      <span v-else-if="!player.avatar" class="initial">{{ player.name[0] }}</span>
       <!-- Garruk's player (Hunted by Garruk): Garruk the Slayer's loyalty is what counts on that side. -->
       <div v-if="isGarrukPlayer(player)" class="lifebadge horde" title="Garruk the Slayer's loyalty: bring it to 0 to win">
         <b :key="garrukLoyalty(player)" class="lifenum">{{ garrukLoyalty(player) }}</b>

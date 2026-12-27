@@ -48,13 +48,12 @@ One thing on the screen has the focus. The stick or the directional buttons move
 
 | File | What it does |
 | --- | --- |
-| `pads.js` | Reads the controllers, and the keyboard as one |
 | `nearest.js` | Which thing is next in a direction |
 | `focus.js` | What has the focus, and where it goes when the screen changes |
 | `controls.js` | Which control each button presses |
 | `controller.js` | Puts those together |
 
-A screen can say where the focus should start with `data-pad-home`, and give a button to a control with `data-pad`. It takes controllers that the browser knows the layout of, which is most of them.
+A screen can say where the focus should start with `data-pad-home`, and give a button to a control with `data-pad`. `shared/src/pads/` reads the controllers, and the keyboard as one. A browser knows the layout of most controllers. For one it doesn't, the player shows us each button (`setup.js`), and this browser keeps the layout. The main UI offers the controller UI when a button is pressed (`offer.js`).
 
 ## Conventions
 

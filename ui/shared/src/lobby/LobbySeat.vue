@@ -2,15 +2,19 @@
 import { computed } from 'vue';
 import { store } from '../store.js';
 import { cardImage, portraitUrl } from '../cards/images.js';
+import { buildDrafted } from '../drafts/draftEnd.js';
 import { artOf, deckNamed, pipsOf } from '../decks/decks.js';
 import { openLobbyGallery } from '../decks/gallery.js';
 import { placeOf } from './games.js';
 import { archenemySide, avatarChoices } from './variants.js';
 import { changeSeat, changeSetup, leads, seatFor, sitDown, watchInstead } from './lobbies.js';
 import { attempt } from '../connection.js';
+import { saveProfile } from '../app/actions.js';
+import { MAX_NAME, cleanName, profileOf } from '../app/profile.js';
+import PortraitPicker from '../app/PortraitPicker.vue';
 
 // One seat of the lobby: who has it, their deck, and for the leader who may have it. Each person
-// chooses their own deck. The leader chooses for Forge's AI.
+// chooses their own deck, name and portrait (their profile). The leader chooses for Forge's AI.
 const props = defineProps({ seat: { type: Object, required: true }, game: { type: Object, required: true }, closable: Boolean });
 const lobby = computed(() => store.lobby);
 const leader = computed(() => leads() && lobby.value.state === 'setup');
@@ -23,8 +27,9 @@ const deck = computed(() => (place.value ?? (ai.value ? props.seat : player.valu
 const art = computed(() => { const card = artOf(deckNamed(deck.value)); return card && cardImage(card, 'art_crop'); });
 const number = computed(() => props.seat.seat + 1);
 const noDeck = computed(() => props.game.dealt || lobby.value.setup.kind === 'draft' || props.game.added?.seats?.[props.seat.seat]?.deck === 'none');
-const choosesDeck = computed(() => lobby.value.state === 'setup' && !place.value && !noDeck.value && (mine.value || (ai.value && leader.value)));
-const chooseDeck = () => openLobbyGallery(mine.value ? null : props.seat.seat);
+const choosesDeck = computed(() => lobby.value.state === 'setup' && !place.value && !noDeck.value && (mine.value || (ai.value && leader.value && !props.game.drafted)));
+// After a draft each player's deck is made of what they drafted, and Forge's AIs keep theirs.
+const chooseDeck = () => (props.game.drafted ? buildDrafted() : openLobbyGallery(mine.value ? null : props.seat.seat));
 const label = computed(() => (ai.value ? 'Forge AI' : player.value ? (mine.value ? 'You' : player.value.name) : 'Free seat'));
 const status = computed(() => {
   const p = player.value;
@@ -45,6 +50,12 @@ function who(event) {
   if (mine.value && to === 'ai') watchInstead();
   else seatFor(props.seat.seat, to);
 }
+const portrait = computed({ get: () => player.value?.portrait ?? -1, set: p => saveProfile({ ...profileOf(store.settings.profile), portrait: p }) });
+function rename(event) {
+  const name = cleanName(event.target.value);
+  if (name) saveProfile({ ...profileOf(store.settings.profile), name });
+  event.target.value = name || player.value.name;
+}
 function avatar(event) {
   if (store.myDeck) attempt('chooseDeck', { deck: store.myDeck, vanguard: event.target.value || null });
 }
@@ -59,8 +70,10 @@ function avatar(event) {
       </select>
       <span v-else>{{ ai ? 'Forge AI' : `Seat ${number}` }}</span>
     </div>
-    <img v-if="player && portraitUrl(player.portrait)" class="seat-portrait" :src="portraitUrl(player.portrait)" alt="" draggable="false">
+    <PortraitPicker v-if="mine && store.welcome.portraits?.length" v-model="portrait" :portraits="store.welcome.portraits" label="Your portrait" />
+    <img v-else-if="player && portraitUrl(player.portrait)" class="seat-portrait" :src="portraitUrl(player.portrait)" alt="" draggable="false">
     <input v-if="ai && leader" class="seat-name" maxlength="40" :value="seat.name ?? ''" :placeholder="label" :aria-label="`Seat ${number}'s name`" @change="e => changeSeat(seat.seat, { name: e.target.value.trim() || null })">
+    <input v-else-if="mine" class="seat-name" :maxlength="MAX_NAME" :value="player.name" aria-label="Your name" title="Your name, here and in every lobby" @change="rename">
     <div v-else class="seat-name seat-named">{{ seat.name ?? label }}<span v-if="player?.llm" class="seat-kind">LLM</span><span v-else-if="player?.bot" class="seat-kind">Bot</span></div>
     <select v-if="ai && leader && store.welcome.aiProfiles?.length" class="seat-offer" :value="seat.aiProfile ?? ''" :aria-label="`How Forge's AI plays seat ${number}`"
       title="How Forge's AI plays: Hard and Hardest think longer about each decision; Cautious and Reckless change its style" @change="e => changeSeat(seat.seat, { aiProfile: e.target.value || null })">
@@ -89,7 +102,7 @@ function avatar(event) {
         <span>{{ deck?.name ?? (ai ? 'Random precon' : player ? 'No deck chosen' : '') }}</span>
       </div>
       <div v-if="deck?.unchecked" class="msub">This deck may break the game's rules.</div>
-      <button v-if="choosesDeck" :class="{ primary: mine && !deck }" @click="chooseDeck">{{ mine && deck ? 'Change deck' : 'Choose deck' }}</button>
+      <button v-if="choosesDeck" :class="{ primary: mine && !deck }" @click="chooseDeck">{{ mine && deck ? (game.drafted ? 'Edit deck' : 'Change deck') : 'Choose deck' }}</button>
     </template>
     <button v-if="canSit" @click="sitDown(seat.seat)">Sit here</button>
     <button v-if="leader && closable && !mine" @click="seatFor(seat.seat, 'closed')">Close seat</button>

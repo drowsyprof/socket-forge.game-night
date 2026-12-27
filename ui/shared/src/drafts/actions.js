@@ -1,10 +1,9 @@
-// Drafts and Limited: the lobby's draft, and the admin's own Sealed pools and drafts against Forge's
+// Drafts and Limited: the lobby's draft (draftEnd.js has what follows it), and the admin's own Sealed pools and drafts against Forge's
 // AI, which Forge keeps as its limited events. limited.js has what the deck builder works out.
 import { store, toast } from '../store.js';
 import { attempt, on, request } from '../connection.js';
 import { playGame } from '../game/match.js';
 import { leaveQuestDraft } from '../quest/actions.js';
-import { chooseMyDeck } from '../lobby/lobbies.js';
 import { readChoices } from './draftChoices.js';
 
 // ---------- A draft in the lobby ----------
@@ -34,24 +33,6 @@ on('lobby', m => {
   if (!store.draft?.lobby) return;
   if (m.state !== 'playing') { store.draft = null; if (store.screen === 'draft') store.screen = 'lobby'; } else store.draft.table = lobbyPack({ ...store.draft, pack: [] }, m, store.player).table;
 });
-on('draftedDeck', m => {
-  const first = !store.drafted;
-  store.drafted = { ...m, new: first };
-  store.draft = null;
-  if (first && ['draft', 'lobby'].includes(store.screen)) buildDrafted();
-});
-
-/** Opens the deck builder on what the player drafted in the lobby. */
-export function buildDrafted() {
-  store.limited.event = { ...store.drafted, lobby: true };
-  store.screen = 'limitedBuild';
-}
-
-/** Saves the deck the player built from their draft: the lobby plays with it. */
-export function saveDrafted({ name, main, commander }) {
-  return chooseMyDeck({ name, sections: { Main: main, ...(commander?.length ? { Commander: commander } : {}) } });
-}
-
 on('draftChoices', m => { store.draftChoices = readChoices(m); });
 on('boosterSets', m => { store.boosterSets = m.sets; });
 

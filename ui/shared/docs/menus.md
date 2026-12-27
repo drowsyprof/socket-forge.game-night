@@ -12,7 +12,7 @@ Each game has these traits. They are independent of each other.
 | Deck source | Where does the deck come from? | Your own, built at the table (Limited), supplied (Momir, boxes, challenge decks, the Horde) |
 | Play rules | Does the game play differently? | No, added pieces (planes, schemes, avatars), changed rules (Momir, a shared pile), hidden roles or secret goals |
 | Table | Who plays against whom? | One on one, free-for-all, teams, one against many, everyone against a deck that plays itself |
-| Series | How many games? | One game or match, an event (Gauntlet, Tournament) |
+| Series | How many games? | One game or match, an event (Swiss, elimination, round robin), a gauntlet |
 | Origin | Who made it? | Forge, Wizards, another author, us |
 
 - A **deck format** changes only deck rules: Pauper, Pioneer, Brawl, Pendragon, Creature Feature.
@@ -23,7 +23,7 @@ Each game has these traits. They are independent of each other.
 
 Take the first rule that fits.
 
-1. The deck is built at the table: **Limited**. Commander Draft and our boxed sets go here.
+1. The deck is built at the table: **Limited**. What is drafted (a set, a cube, a Commander set) is the draft lobby's choice, not a tile. A way of drafting with its own table, such as Winston, is a tile.
 2. It changes only deck rules: its family, **Constructed** or **Commander**. Pauper goes under Constructed, Pauper Commander under Commander.
 3. Everyone plays against a deck that plays itself: **Challenges**. Horde and Wizards' challenge decks go here.
 4. It changes the play rules or the table: **Variants**. Party games (hidden roles, secret targets, a shared library) are a branch inside Variants.
@@ -45,26 +45,27 @@ Main menu (opens on Campaign; the card fan wraps around)
 ├─ Campaign      Adventure · Quest · Planar Conquest · Gauntlet · Commander Gauntlet
 ├─ Play
 │  ├─ Constructed  Open · Standard · Pioneer · Historic · Modern · Premodern · Legacy · Vintage · Pauper · Creature Feature
-│  ├─ Limited      Jumpstart · Sealed · Booster Draft · Cube Draft · Commander Draft · Winston Draft · Saved Events
+│  ├─ Limited      Draft · Sealed · Winston Draft · Jumpstart · Minigames ▸ · Saved Pools
 │  ├─ Commander    Commander · Duel Commander · Brawl · Oathbreaker · Tiny Leaders · PreDH · Pauper Commander · Pendragon
 │  ├─ Variants     Planechase ▸ · Archenemy ▸ · Vanguard · Momir ▸ · Two-Headed Giant ▸ · Team vs. Team ▸ · Emperor · Grand Melee · Party Games ▸
 │  │               Party Games: Kingdoms · Treachery · BANG! Magic ▸ · Hitmen · Pile o' Magic
 │  ├─ Challenges   Horde ▸ (Horde · Raid · Horde Cube) · Face the Hydra · Defeat a God · Battle the Horde · Hunted by Garruk
+│  ├─ Events       (one tile: a lobby of the kind `tournament`)
 │  └─ Kitchen Table  (one tile: no rules)
 ├─ Join a game
-├─ Tournaments
 ├─ Puzzles
 ├─ Manage Decks
 ├─ Game Records
 └─ Options
 ```
 
-Gauntlet is a solo run against Forge AI that you save and come back to, so it stays in Campaign. Tournament is a bracket for people and Forge AI, so it is its own main menu item. Its lobby has the choice of format, and the admin's list of tournaments to go on with. Puzzles are set positions with one solution, not an opponent, so they stay on the main menu.
+Gauntlet is a solo run against Forge AI that you save and come back to, so it stays in Campaign. An event is for people and Forge AI, so it is under Play. The menus say "event" for what Socket Forge calls a tournament; Swiss, elimination and round robin are kinds of it. Its lobby has the choice of format, and the admin's list of events to go on with. A draft needs no choice about an event beforehand: the lobby asks its leader once every deck is built and saved (`src/drafts/draftEnd.js`). Puzzles are set positions with one solution, not an opponent, so they stay on the main menu.
 
 ## Descriptions
 
 - A branch's line names what is inside it: "Duel Commander, Brawl, Oathbreaker, Tiny Leaders and more".
 - A game's line says what differs from normal Magic: "Teams of two share a life total and take their turns together".
+- A click opens a tile. Under the pointer or in focus, its description shows below, and a tile that can't open says there what it waits on.
 - `DETAILS` in `src/menus/menu.js` gives each tile's players and a longer description of how it plays. Every game and branch has one (`test/menu.test.mjs` checks).
 
 ## While Forge loads

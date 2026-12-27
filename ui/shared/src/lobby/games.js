@@ -7,6 +7,9 @@ import { dealsDecks } from './variants.js';
 /** The most players in one game. A draft takes 8 and a tournament 16. */
 export const MAX_SEATS = { game: 6, draft: 8, tournament: 16 };
 
+/** How many games a match can have, with what that is called. */
+export const LENGTHS = [[1, 'One game'], [3, 'Best of 3'], [5, 'Best of 5']];
+
 const base = { kind: 'game', allowIllegal: false, twoHeadedGiant: false, sharedTeamTurns: false, variants: [], games: 1, sideboarding: true };
 
 /** What a tile's game is to the server: { setup, seats, teams }. `teams` is each seat's team, when it has them. */
@@ -46,7 +49,7 @@ export function gameOf(lobby, modes = []) {
   const seats = lobby?.seats?.filter(s => s.for !== 'closed') ?? [];
   const name = drafted ? 'Drafted decks' : added?.name ?? (setup.allowIllegal && ['constructed', 'commander'].includes(mode) ? 'Kitchen Table' : formatName(mode));
   const teams = !setup.twoHeadedGiant && new Set(seats.map(s => s.team).filter(t => t !== undefined)).size > 1;
-  const table = setup.kind === 'tournament' ? 'Tournament' : setup.kind === 'draft' ? 'Booster draft'
+  const table = setup.kind === 'tournament' ? 'Event' : setup.kind === 'draft' ? 'Booster draft'
     : setup.twoHeadedGiant ? 'Two-Headed Giant' : teams ? 'Team vs. Team' : variants.map(v => VARIANT_NAMES[v]).join(', ') || null;
   return {
     mode, added, name, commander, teams: teams || !!setup.twoHeadedGiant, drafted,

@@ -29,12 +29,10 @@ export function artCard(entry) {
  * The main menu, in the card fan's order; it opens on the first entry. `art` names a card whose art
  * crop the card fan shows (see artCard); tile-art.json can replace it and set `artAt` (tileArt.js).
  */
-const TOURNAMENT = { kind: 'tournament', mode: 'constructed', seats: 4 };
 const MAIN_ENTRIES = [
   { id: 'campaign', label: 'Campaign', sub: "Forge's Adventure, and its other long-form modes", art: "Adventurers' Guildhouse|DOM", go: { menu: 'campaign' } },
-  { id: 'play', label: 'Play', sub: 'Constructed, Limited, Commander, variants and challenges, against Forge AI or with friends', art: 'Shivan Dragon|M20', go: { menu: 'play' } },
+  { id: 'play', label: 'Play', sub: 'Constructed, Limited, Commander, variants, challenges and events, against Forge AI or with friends', art: 'Shivan Dragon|M20', go: { menu: 'play' } },
   { id: 'join', label: 'Join a game', sub: "Someone's open lobby, or a code they gave you", art: 'Diplomatic Immunity|SHM', go: { screen: 'join' } },
-  { id: 'tournament', label: 'Tournaments', sub: 'Single elimination, Swiss or round robin, with people and Forge AI', art: 'Arena|TMP', go: { game: TOURNAMENT } },
   { id: 'puzzles', label: 'Puzzles', sub: "Forge's puzzles · a board set up, a goal such as win this turn", art: 'Riddlesmith|SOM', go: { puzzles: true } },
   { id: 'decks', label: 'Manage Decks', sub: 'Make your own decks, or copy one to edit', art: 'Demonic Tutor|UMA', go: { screen: 'decks' } },
   { id: 'records', label: 'Game Records', sub: 'Review finished games', art: 'Archivist|USG', go: { games: true } },
@@ -106,6 +104,7 @@ export function menuTree({ desktop = false, startsAdventure = false, decks = [],
       ui === 'controller'
         ? { id: 'mouse', label: 'Mouse View', tag: 'You', art: "Wizard's Rockets|TMP", sub: 'Leave the controller view for the one made for a mouse and keyboard', go: { ui: 'main' } }
         : { id: 'controller', label: 'Controller View', tag: 'You', art: 'Pilgrim\'s Eye|WWK', sub: 'Game Night for a game controller, on a television or a handheld', go: { ui: 'controller' } },
+      ...(ui === 'controller' ? [{ id: 'controllers', label: 'Controllers', tag: 'You', art: 'Unwinding Clock|NPH', sub: "Set up a controller whose buttons do the wrong thing", go: { screen: 'controllers' } }] : []),
       { id: 'images', label: 'Card Images', tag: 'Forge', art: 'Scrying Sheets|CSP', sub: "Forge's Download Card Images · get every picture ahead of time, or a format's or some sets'",
         go: { cardImages: true } },
       { id: 'engine', label: 'Forge Engine', tag: 'Forge', art: 'Great Furnace|MRD', sub: "Which fork of Forge's rules engine the app runs on: the default, Forge's main repository or any fork",
@@ -127,10 +126,11 @@ export function menuTree({ desktop = false, startsAdventure = false, decks = [],
 
     play: { title: 'Play', sub: 'Every game we can play, against Forge AI or with others.', entries: [
       branch('constructed', 'Constructed', 'Open, Standard, Modern, Pauper, Creature Feature and more', 'Lightning Bolt|M11', 'play/constructed', 'Your own deck'),
-      branch('limited', 'Limited', 'Jumpstart, Sealed, drafts and our boxed sets', 'Booster Tutor|UNH', 'play/limited', 'Built at the table'),
+      branch('limited', 'Limited', 'Drafts, Sealed, Jumpstart and minigames', 'Booster Tutor|UNH', 'play/limited', 'Built at the table'),
       branch('commander', 'Commander', 'Duel Commander, Brawl, Oathbreaker, Tiny Leaders and more', 'Command Tower|C13', 'play/commander', 'Commander'),
       branch('variants', 'Variants', 'Planechase, Archenemy, Two-Headed Giant, party games and more', 'Planar Bridge|AER', 'play/variants', 'New rules'),
       branch('challenges', 'Challenges', 'Horde and challenge decks: a deck that plays itself against you or your team', 'Hydra Broodmaster|JOU', 'play/challenges', 'Co-op'),
+      { id: 'events', label: 'Events', tag: 'Your own deck', art: 'Arena|TMP', sub: 'Swiss, single elimination or round robin, with people and Forge AI', go: { game: { kind: 'tournament', mode: 'constructed', seats: 4 } } },
       // Kitchen Table: no rules at all. Any deck of either kind, unchecked; a deck with a commander plays as Commander.
       { id: 'kitchentable', label: 'Kitchen Table', tag: 'No rules', art: 'Kitchen Finks|SHM', sub: 'Play whatever you want: no deck rules at all', go: { game: kitchen } },
     ] },
@@ -151,14 +151,12 @@ export function menuTree({ desktop = false, startsAdventure = false, decks = [],
     ] },
 
     'play/limited': { title: 'Limited', sub: 'Build a deck at the table from what you are dealt.', entries: [
-      { id: 'jumpstart', label: 'Jumpstart', tag: 'Forge', art: 'Lightning Bolt|M11', sub: "Forge's Jumpstart products · choose two themed packets", go: { sealed: true } },
+      { id: 'draft', label: 'Draft', tag: 'Forge', art: 'Cogwork Librarian|CNS', sub: 'Draft a set, a cube or a Commander set with friends and Forge AI, then play an event with the decks', go: { game: { kind: 'draft', draft: {}, seats: 8 } } },
       { id: 'sealed', label: 'Sealed', tag: 'Forge', art: 'Booster Tutor|UNH', sub: 'Build a deck from a sealed pool of boosters', go: { limited: 'sealed' } },
-      { id: 'draft', label: 'Booster Draft', tag: 'Forge', art: 'Cogwork Librarian|CNS', sub: 'Draft boosters with people on other devices and Forge AI drafters, up to eight', go: { game: { kind: 'draft', draft: { pool: 'Block' }, seats: 8 } } },
-      { id: 'cube', label: 'Cube Draft', tag: 'Cube', art: 'Deranged Hermit|ULG', sub: "Draft one of Forge's cubes, or import one from CubeCobra", go: { game: { kind: 'draft', draft: { pool: 'Custom' }, seats: 8 } } },
-      { id: 'commanderdraft', label: 'Commander Draft', tag: 'Forge', art: 'Command Tower|CMR', sub: 'Draft a Commander set (Commander Legends, Baldur\'s Gate): choose its block', go: { game: { kind: 'draft', draft: { pool: 'Block', product: 'Commander Legends' }, seats: 8 } } },
-      { id: 'winston', label: 'Winston Draft', tag: 'Forge', art: 'Booster Tutor|UNH', sub: 'Two players draft from piles: take one or pass it', go: { limited: 'winston' } },
+      { id: 'winston', label: 'Winston Draft', tag: 'Forge', art: 'Fact or Fiction|INV', sub: 'Two players draft from piles: take one or pass it', go: { limited: 'winston' } },
+      { id: 'jumpstart', label: 'Jumpstart', tag: 'Forge', art: 'Lightning Bolt|M11', sub: "Forge's Jumpstart products · choose two themed packets", go: { sealed: true } },
       branch('minigames', 'Minigames', 'Quick games with a booster each: Pack Wars and Booster Blitz', 'Pack Rat|RTR', 'play/limited/minigames', 'Packs'),
-      { id: 'events', label: 'Saved Events', tag: 'Forge', art: 'Archivist|USG', sub: 'Your Sealed pools and drafts: build their decks and play them', go: { limited: null } },
+      { id: 'pools', label: 'Saved Pools', tag: 'Forge', art: 'Archivist|USG', sub: 'Your Sealed pools and drafts against Forge AI: build their decks and play them', go: { limited: null } },
     ] },
     'play/limited/minigames': { title: 'Minigames', sub: 'Quick games played with the cards of a booster or two, against Forge AI.', entries: [
       { id: 'packwars', label: 'Pack Wars', tag: 'Minigame', art: 'Pack Rat|RTR', sub: 'An unopened pack and 15 basic lands is your deck: best of three', go: { game: { mode: 'pack-wars' } } },
@@ -269,7 +267,8 @@ export const DETAILS = {
   'options/llm': { about: "Large language models are experimental here. On, the desktop app can add an LLM such as Claude, Codex or a local Ollama model to your lobby, and Accessibility has AI annotations, an AI's advice at each of your decisions. Off, the app offers none of it. A lobby always says which players are LLMs." },
   'options/profile': { about: "The name you play under and your portrait, one of Forge's player avatars. Every lobby sits you down with them, on any server." },
   'options/accessibility': { about: "Turn and priority markers put a gold ribbon and ring on the portrait of the player whose turn it is, a gold edge around their board, and a blue chip on whoever the game is waiting on. Each person sets these for themselves." },
-  'options/controller': { about: "Every screen, larger, and a match drawn for a screen across the room. An Xbox controller or any like it plays it all, and the bar at the bottom says what each button does. This device opens in it from now on, until you leave it under Options." },
+  'options/controller': { about: "Every screen, larger, and a match drawn for a screen across the room. An Xbox controller or any like it plays it all, and the bar at the bottom says what each button does. Pressing a button on a controller offers it too. This device opens in it from now on, until you leave it under Options." },
+  'options/controllers': { about: "Most controllers work at once. For one that doesn't, press each of its buttons when asked, and this browser remembers where they are." },
   'options/images': { about: "Forge's own Download Card Images. Choose every set, a format or some sets; it counts the printings that have a picture and downloads the rest into Forge's image cache, which every Forge on this computer shares. Without it, each picture is downloaded the first time a card is shown." },
   'options/updates': { about: 'Asks the release page for a newer version. It asks again about a version you turned down before, and asks before downloading and before installing. It never restarts during a game.' },
 
@@ -299,14 +298,13 @@ export const DETAILS = {
 
   'play/limited/jumpstart': { players: '2 to 4 players · you and up to 3 Forge AI', about: 'Choose two themed 20-card packets and shuffle them together into a 40-card deck. No deckbuilding: pick and play.' },
   'play/limited/sealed': { players: SOLO_VS_AI, about: 'Open a pool of boosters (six, for most sets) and build a 40-card deck from it, adding basic lands. Then play the AI\'s Sealed decks.' },
-  'play/limited/draft': { players: '2 to 8 drafters · made for 8', about: 'Each drafter opens a booster, takes one card and passes the rest; three boosters each. Booster draft is designed for eight. With fewer, packs come back around more and there are fewer cards to go round, so fill the empty seats with Forge AI drafters. Afterwards, everyone at the table who is a person or an LLM plays one free-for-all game.' },
-  'play/limited/cube': { players: '2 to 8 drafters · most cubes made for 8', about: 'A booster draft from a cube, a fixed list of cards chosen to draft well together. Most cubes are built for eight drafters, some for six; fill empty seats with Forge AI drafters.' },
-  'play/limited/commanderdraft': { players: '2 to 8 drafters · made for 8, games of 4', about: "Draft a Commander draft set such as Commander Legends or Baldur's Gate, then build a 60-card Commander deck with a commander you drafted. The sets are made for eight drafters playing in groups of four." },
+  'play/limited/draft': { players: '2 to 8 drafters · made for 8', about: "Each drafter opens a booster, takes one card and passes the rest. The lobby has the choice of what to draft: a set or block, one of Forge's cubes or your own, or a Commander set. Most are made for eight, so fill the empty seats with Forge AI drafters. When everyone has built and saved their deck, the leader can start an event with them." },
   'play/limited/winston': { players: 'Exactly 2 players · you and Forge AI', about: 'Cards from six boosters form a face-down stack, with three piles beside it. Look at a pile: take it, or add a card from the stack to it and look at the next. Made for two.' },
   'play/limited/minigames': { players: SOLO_VS_AI, about: "Wizards' minigames that are games of Magic, played with booster packs Forge opens for any set: Pack Wars (Mini-Master) and Booster Blitz." },
   'play/limited/minigames/packwars': { players: SOLO_VS_AI, about: "Wizards' Mini-Master, better known as Pack Wars. Each player opens one booster and shuffles it with three of each basic land, without looking: that's the deck. Play a best of three." },
   'play/limited/minigames/blitz': { players: SOLO_VS_AI, about: "Wizards' Booster Blitz. Split your pack into four face-down piles of three cards; each game, each player hands the other one of their opponent's piles. Start at 5 life with unlimited mana and all three cards in hand. Beyond Booster Blitz: two packs each, three piles. Best of three." },
-  'play/limited/events': { about: 'The Sealed pools and drafts you have played: build or change their decks, and play them again.' },
+  'play/limited/pools': { about: 'The Sealed pools and drafts you have played against Forge AI: build or change their decks, and play them again.' },
+  'play/events': { players: '3 to 16 players', about: 'Everyone brings a deck of the format and plays one opponent at a time: Swiss, single elimination or round robin. Forge AI can take any seat. An event is saved after every game, and its lobby has the ones to go on with. To play an event with drafted decks, start a Draft.' },
 
   'play/commander/commander': { players: COMMANDER_TABLE, about: "Forge's Commander precons or your own: 100 cards, one of each, led by a legendary creature. 40 life; 21 combat damage from one commander knocks a player out. Best with four." },
   'play/commander/duelcommander': { players: 'Exactly 2 players', about: "Commander for two, with its own ban list: 100 cards, one of each, led by a legendary creature. 20 life and no commander damage. With two commanders, once one is cast from the command zone the other can't be cast from there." },
