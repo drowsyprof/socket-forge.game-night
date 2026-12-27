@@ -7,6 +7,9 @@ import { dealsDecks } from './variants.js';
 /** The most players in one game. A draft takes 8 and a tournament 16. */
 export const MAX_SEATS = { game: 6, draft: 8, tournament: 16 };
 
+/** How many games a match can have, with what that is called. */
+export const LENGTHS = [[1, 'One game'], [3, 'Best of 3'], [5, 'Best of 5']];
+
 const base = { kind: 'game', allowIllegal: false, twoHeadedGiant: false, sharedTeamTurns: false, variants: [], games: 1, sideboarding: true };
 
 /** What a tile's game is to the server: { setup, seats, teams }. `teams` is each seat's team, when it has them. */

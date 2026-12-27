@@ -2,7 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue';
 import { store } from '../store.js';
 import { attempt } from '../connection.js';
-import { saveDrafted } from './actions.js';
+import { finishDeck } from './draftEnd.js';
 import { cardImage } from '../cards/images.js';
 import { BASICS, MIN_DECK, POOL_COLORS, addToDeck, chooseCommander, choosePartner, commandersOf, deckCards, fitsPool, mainCount, newBuilder, partnerChoices, poolLeft, previewSpot, removeFromDeck, limitedDeck, startDeck, toggleCommander } from './limited.js';
 import { deckBuilder, conquestMain, mainSize } from '../conquest/conquest.js';
@@ -49,7 +49,10 @@ const legendary = c => !props.conquest && !candidates.value && /Legendary/.test(
 async function save() {
   const v = b.value;
   if (props.conquest) await attempt('saveConquestDeck', { commander: v.commanderCard.name, set: v.commanderCard.set, main: conquestMain(v) });
-  else if (source.value.lobby) await saveDrafted({ name: v.name, ...limitedDeck(v) });
+  else if (source.value.lobby) {
+    if (await finishDeck({ name: v.name, ...limitedDeck(v) })) store.screen = 'lobby';
+    return;
+  }
   else await attempt('saveLimited', { kind: v.kind, name: v.name, ...limitedDeck(v) });
   dirty.value = false;
 }
@@ -72,11 +75,12 @@ function unhover() { preview.value = null; }
 <template>
   <header class="mhead">
     <button class="mback" @click="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>Back</button>
-    <h1>{{ source?.name ?? 'Deck' }}</h1>
+    <input v-if="source?.lobby && b" v-model="b.name" class="lb-name" maxlength="90" aria-label="The deck's name" title="The name your deck is saved under" @input="dirty = true">
+    <h1 v-else>{{ source?.name ?? 'Deck' }}</h1>
     <span class="msub">{{ source?.problem && !dirty && size >= minMain ? source.problem : '' }}</span>
     <div class="mright">
-      <span class="msub">{{ dirty ? 'Not saved yet' : source?.lobby ? 'The table has your deck' : 'Saved in Forge' }}</span>
-      <button class="primary" :disabled="!b || !store.connected" @click="save">Save deck</button>
+      <span class="msub">{{ dirty ? 'Not saved yet' : source?.lobby ? 'The lobby has your deck' : 'Saved in Forge' }}</span>
+      <button class="primary" :disabled="!b || !store.connected" @click="save">{{ source?.lobby ? 'Finish deck' : 'Save deck' }}</button>
     </div>
   </header>
   <div v-if="b" class="mbody lb">
@@ -146,6 +150,7 @@ function unhover() { preview.value = null; }
 
 <style scoped>
 .lb { flex-direction: column; gap: 10px; padding-top: 12px; padding-bottom: 14px; }
+.lb-name { flex: 0 1 340px; font-size: 16px; }
 .lb-filters { flex: none; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .lb-filters input { flex: 0 1 260px; }
 .lb-pips { display: flex; gap: 5px; }

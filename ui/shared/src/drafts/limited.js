@@ -21,6 +21,9 @@ export const POOLS = {
   Import: { name: 'Import a cube', sub: 'From CubeCobra, by its id' },
 };
 
+/** How many games a match of drafted decks has at most, unless the leader says otherwise. */
+export const EVENT_LENGTH = 3;
+
 /** The kinds of saved event, as the server names them. */
 export const EVENT_KINDS = { sealed: 'Sealed', draft: 'Draft', winston: 'Winston' };
 

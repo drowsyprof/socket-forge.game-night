@@ -6,6 +6,7 @@ import './chat/actions.js';
 import './conquest/actions.js';
 import './decks/decks.js';
 import './drafts/actions.js';
+import './drafts/draftEnd.js';
 import './game/match.js';
 import './game/scene.js';
 import './gauntlet/actions.js';
